@@ -233,6 +233,17 @@ const SOCIAL_MEDIA_CAMPAIGNS: SocialMediaCampaignItem[] = [
       "/social-campaigns/inovact2.webp",
     ],
   },
+  {
+    id: 7,
+    brand: "SEWNA",
+    type: "Custom Clothing Startup",
+    images: [
+      "/social-campaigns/sewna1.webp",
+      "/social-campaigns/sewna2.webp",
+      "/social-campaigns/sewna3.webp",
+      "/social-campaigns/sewna4.webp",
+    ],
+  },
 ];
 
 export interface FanArtItem {
