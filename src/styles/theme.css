@@ -119,6 +119,25 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+@keyframes availabilityPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.availability-dot {
+  animation: availabilityPulse 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .availability-dot {
+    animation: none;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

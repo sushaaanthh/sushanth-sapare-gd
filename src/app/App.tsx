@@ -530,7 +530,7 @@ function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3, duration: 0.8 }}
         >
-          <span className="w-2 h-2 rounded-full bg-[#FF5B3D]" style={{ boxShadow: "0 0 8px #FF5B3D" }} />
+          <span className="w-2 h-2 rounded-full bg-[#FF5B3D] availability-dot" style={{ boxShadow: "0 0 8px #FF5B3D" }} />
           <span className="text-[#9E9E9E] text-xs tracking-[0.18em] uppercase font-semibold">
             Available for projects
           </span>
