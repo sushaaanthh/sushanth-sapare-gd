@@ -62,7 +62,7 @@ const HERO_COLLAGE = [
 ];
 
 const STATS = [
-  { value: 2, suffix: "+", label: "Years Experience" },
+  { value: 3, suffix: "+", label: "Years Experience" },
   { value: 11, suffix: "+", label: "Feature Films" },
   { value: 4, suffix: "+", label: "Entertainment Brands" },
   { value: 100, suffix: "+", label: "Designs Delivered" },
@@ -260,7 +260,6 @@ const FAN_ARTS: FanArtItem[] = [
   { id: 4, title: "Peddi 200 Days", img: "/fan-arts/fanart4-peddi200dtg.webp" },
   { id: 5, title: "OG", img: "/fan-arts/fanart5-og.webp" },
   { id: 6, title: "Coolie", img: "/fan-arts/fanart6-coolie.webp" },
-  { id: 7, title: "HHVM Wishes", img: "/fan-arts/fanart7-hhvmwishes.webp" },
 ];
 
 const SKILL_GROUPS = [
@@ -701,7 +700,7 @@ function About() {
                 className="text-4xl font-black text-[#FF5B3D] leading-none"
                 style={{ fontFamily: DISPLAY_FONT }}
               >
-                <AnimatedCounter value={2} suffix="+" />
+                <AnimatedCounter value={3} suffix="+" />
               </div>
               <div className="text-xs text-[#9E9E9E] mt-1 whitespace-nowrap">Years of Excellence</div>
             </motion.div>
@@ -725,7 +724,7 @@ function About() {
             </h2>
 
             <p className="text-[#9E9E9E] text-lg leading-relaxed mb-5">
-              Creative Graphic Designer with 2+ years of experience specializing in film publicity, entertainment marketing, branding, and social media campaigns.
+              Creative Graphic Designer with 3+ years of experience specializing in film publicity, entertainment marketing, branding, and social media campaigns.
             </p>
             <p className="text-[#9E9E9E] text-lg leading-relaxed mb-9">
               Worked with production houses, entertainment brands, startups, and educational institutions; creating movie posters, film campaigns, brand identities, and motion graphics that tell stories before a word is read.
