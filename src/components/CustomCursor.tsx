@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { subscribeMouseMove } from '../lib/pointerTracker';
 
 export const CustomCursor: React.FC = () => {
   const [isTouch, setIsTouch] = useState(false);
@@ -91,13 +92,14 @@ export const CustomCursor: React.FC = () => {
       rafId = requestAnimationFrame(animate);
     };
 
-    window.addEventListener('mousemove', onMouseMove, { passive: true });
+    const unsubscribeMouseMove = subscribeMouseMove(onMouseMove);
     window.addEventListener('mousedown', onMouseDown, { passive: true });
     window.addEventListener('mouseup', onMouseUp, { passive: true });
     rafId = requestAnimationFrame(animate);
 
     return () => {
-      window.removeEventListener('mousemove', onMouseMove);
+      unsubscribeMouseMove();
+      window.removeEventListener('mousedown', onMouseDown);
       window.removeEventListener('mousedown', onMouseDown);
       window.removeEventListener('mouseup', onMouseUp);
       cancelAnimationFrame(rafId);

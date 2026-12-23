@@ -11,6 +11,7 @@ import { AnimatedCounter } from "./components/ui/animated-counter";
 import { CustomCursor } from "../components/CustomCursor";
 import { ScrollProgress } from "../components/ScrollProgress";
 import { ChromaticText } from "../components/ChromaticText";
+import { Magnetic } from "../components/Magnetic";
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 // DATA & CONSTANTS
@@ -395,38 +396,41 @@ function Nav() {
       transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between h-16 lg:h-20">
-        <a
-          href="#home"
-          onClick={(e) => scrollToSection(e, "home")}
-          className="flex items-center"
-        >
-          <img
-            src="/icons/ss-icon-photo.webp"
-            alt="Sushanth Sapare Logo"
-            className="h-8 sm:h-9 w-auto object-contain"
-          />
-        </a>
+        <Magnetic strength={5} halo={10}>
+          <a
+            href="#home"
+            onClick={(e) => scrollToSection(e, "home")}
+            className="flex items-center"
+          >
+            <img
+              src="/icons/ss-icon-photo.webp"
+              alt="Sushanth Sapare Logo"
+              className="h-8 sm:h-9 w-auto object-contain"
+            />
+          </a>
+        </Magnetic>
 
         <div className="hidden lg:flex items-center gap-8">
           {NAV_ITEMS.map((item) => {
             const isActive = activeId === item.id;
             return (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                onClick={(e) => scrollToSection(e, item.id)}
-                className={`relative text-sm transition-colors duration-300 tracking-wide py-2 ${isActive ? "text-white font-bold" : "text-white/50 hover:text-white font-medium"
-                  }`}
-              >
-                {item.label}
-                {isActive && (
-                  <motion.div
-                    layoutId="activeNavIndicator"
-                    className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#FF5B3D] rounded-full"
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                  />
-                )}
-              </a>
+              <Magnetic key={item.id} strength={6} halo={10}>
+                <a
+                  href={`#${item.id}`}
+                  onClick={(e) => scrollToSection(e, item.id)}
+                  className={`relative text-sm transition-colors duration-300 tracking-wide py-2 ${isActive ? "text-white font-bold" : "text-white/50 hover:text-white font-medium"
+                    }`}
+                >
+                  {item.label}
+                  {isActive && (
+                    <motion.div
+                      layoutId="activeNavIndicator"
+                      className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#FF5B3D] rounded-full"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    />
+                  )}
+                </a>
+              </Magnetic>
             );
           })}
         </div>
@@ -597,32 +601,46 @@ function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.8, duration: 0.9 }}
         >
-          <motion.a
-            href="#contact"
-            onClick={(e) => {
-              e.preventDefault();
-              document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-            }}
-            className="px-7 py-4 bg-[#FF5B3D] hover:bg-[#ff7b63] text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2.5 transition-all duration-300 shadow-lg shadow-[#FF5B3D]/20 focus:outline-none focus:ring-2 focus:ring-[#FF5B3D]/60 cursor-pointer"
-            whileHover={{ scale: 1.02, y: -2 }}
-            whileTap={{ scale: 0.98 }}
+          <Magnetic
+            strength={10}
+            halo={7}
+            className="flex w-full sm:w-auto"
+            innerClassName="flex w-full sm:w-auto"
           >
-            <span>Let's Work Together</span>
-            <ArrowUpRight className="w-4 h-4" />
-          </motion.a>
+            <motion.a
+              href="#contact"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+              }}
+              className="w-full sm:w-auto px-7 py-4 bg-[#FF5B3D] hover:bg-[#ff7b63] text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2.5 transition-all duration-300 shadow-lg shadow-[#FF5B3D]/20 focus:outline-none focus:ring-2 focus:ring-[#FF5B3D]/60 cursor-pointer"
+              whileHover={{ scale: 1.02, y: -2 }}
+              whileTap={{ scale: 0.98 }}
+            >
+              <span>Let's Work Together</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </motion.a>
+          </Magnetic>
 
-          <motion.a
-            href="https://drive.google.com/drive/folders/192L5jp9yh81iSZgca5p979pYVhYZzG9y?usp=drive_link"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="View Resume (opens in a new tab)"
-            className="group px-7 py-4 bg-[#171717] border border-white/15 hover:border-[#FF5B3D] text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2.5 transition-all duration-300 shadow-md focus:outline-none focus:ring-2 focus:ring-[#FF5B3D]/60 cursor-pointer"
-            whileHover={{ scale: 1.02, y: -2 }}
-            whileTap={{ scale: 0.98 }}
+          <Magnetic
+            strength={10}
+            halo={7}
+            className="flex w-full sm:w-auto"
+            innerClassName="flex w-full sm:w-auto"
           >
-            <span>View Resume</span>
-            <ExternalLink className="w-4 h-4 text-white/70 group-hover:text-[#FF5B3D] transition-colors" />
-          </motion.a>
+            <motion.a
+              href="https://drive.google.com/drive/folders/192L5jp9yh81iSZgca5p979pYVhYZzG9y?usp=drive_link"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View Resume (opens in a new tab)"
+              className="group w-full sm:w-auto px-7 py-4 bg-[#171717] border border-white/15 hover:border-[#FF5B3D] text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2.5 transition-all duration-300 shadow-md focus:outline-none focus:ring-2 focus:ring-[#FF5B3D]/60 cursor-pointer"
+              whileHover={{ scale: 1.02, y: -2 }}
+              whileTap={{ scale: 0.98 }}
+            >
+              <span>View Resume</span>
+              <ExternalLink className="w-4 h-4 text-white/70 group-hover:text-[#FF5B3D] transition-colors" />
+            </motion.a>
+          </Magnetic>
         </motion.div>
       </div>
 
@@ -871,13 +889,19 @@ function PublicityCampaigns() {
               className="absolute inset-0 bg-black/90 backdrop-blur-md cursor-pointer"
               onClick={() => setSelected(null)}
             />
-            <button
-              onClick={() => setSelected(null)}
-              className="absolute top-6 right-6 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-white transition-colors"
-              aria-label="Close modal"
+            <Magnetic
+              strength={7}
+              halo={14}
+              className="absolute top-6 right-6 z-20 inline-flex"
             >
-              <X className="w-6 h-6" />
-            </button>
+              <button
+                onClick={() => setSelected(null)}
+                className="w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-white transition-colors"
+                aria-label="Close modal"
+              >
+                <X className="w-6 h-6" />
+              </button>
+            </Magnetic>
 
             <motion.div
               className="relative z-10 flex flex-col items-center justify-center max-w-5xl max-h-[90vh] pointer-events-none"
@@ -976,23 +1000,27 @@ function SocialMediaCampaigns() {
                       Campaign Showcase
                     </span>
                     <div className="flex items-center gap-1">
-                      <button
-                        onClick={() => prevSlide(brandItem.id, brandItem.images.length)}
-                        className="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-white/70 hover:text-white transition-colors"
-                        aria-label="Previous slide"
-                      >
-                        <ChevronLeft className="w-4 h-4" />
-                      </button>
+                      <Magnetic strength={5} halo={4}>
+                        <button
+                          onClick={() => prevSlide(brandItem.id, brandItem.images.length)}
+                          className="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-white/70 hover:text-white transition-colors"
+                          aria-label="Previous slide"
+                        >
+                          <ChevronLeft className="w-4 h-4" />
+                        </button>
+                      </Magnetic>
                       <span className="text-xs text-white/60 px-2 font-mono">
                         {currentSlide + 1} / {brandItem.images.length}
                       </span>
-                      <button
-                        onClick={() => nextSlide(brandItem.id, brandItem.images.length)}
-                        className="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-white/70 hover:text-white transition-colors"
-                        aria-label="Next slide"
-                      >
-                        <ChevronRight className="w-4 h-4" />
-                      </button>
+                      <Magnetic strength={5} halo={4}>
+                        <button
+                          onClick={() => nextSlide(brandItem.id, brandItem.images.length)}
+                          className="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-white/70 hover:text-white transition-colors"
+                          aria-label="Next slide"
+                        >
+                          <ChevronRight className="w-4 h-4" />
+                        </button>
+                      </Magnetic>
                     </div>
                   </div>
 
@@ -1135,13 +1163,19 @@ function FanArts() {
               className="absolute inset-0 bg-black/90 backdrop-blur-md cursor-pointer"
               onClick={() => setSelected(null)}
             />
-            <button
-              onClick={() => setSelected(null)}
-              className="absolute top-6 right-6 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-white transition-colors"
-              aria-label="Close modal"
+            <Magnetic
+              strength={7}
+              halo={14}
+              className="absolute top-6 right-6 z-20 inline-flex"
             >
-              <X className="w-6 h-6" />
-            </button>
+              <button
+                onClick={() => setSelected(null)}
+                className="w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-white transition-colors"
+                aria-label="Close modal"
+              >
+                <X className="w-6 h-6" />
+              </button>
+            </Magnetic>
 
             <motion.div
               className="relative z-10 flex flex-col items-center justify-center max-w-5xl max-h-[90vh] pointer-events-none"
@@ -1439,27 +1473,34 @@ function Contact() {
                   Icon: Mail,
                 },
               ].map(({ platform, url, Icon }) => (
-                <motion.a
+                <Magnetic
                   key={platform}
-                  href={url}
-                  target={url.startsWith("http") ? "_blank" : undefined}
-                  rel={url.startsWith("http") ? "noopener noreferrer" : undefined}
-                  className="group p-5 bg-[#1b1b1b] border border-white/[0.08] hover:border-[#FF5B3D]/45 rounded-2xl flex items-center justify-between transition-all duration-300 cursor-pointer shadow-md hover:shadow-lg"
-                  whileHover={{ y: -4, scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                  strength={9}
+                  halo={7}
+                  className="flex w-full"
+                  innerClassName="flex w-full"
                 >
-                  <div className="flex items-center gap-3.5">
-                    <div className="w-11 h-11 rounded-xl bg-[#222222] border border-white/[0.08] group-hover:border-[#FF5B3D]/35 flex items-center justify-center text-white/70 group-hover:text-[#FF5B3D] transition-colors duration-300 shadow-sm">
-                      <Icon className="w-5 h-5" />
+                  <motion.a
+                    href={url}
+                    target={url.startsWith("http") ? "_blank" : undefined}
+                    rel={url.startsWith("http") ? "noopener noreferrer" : undefined}
+                    className="group w-full p-5 bg-[#1b1b1b] border border-white/[0.08] hover:border-[#FF5B3D]/45 rounded-2xl flex items-center justify-between transition-all duration-300 cursor-pointer shadow-md hover:shadow-lg"
+                    whileHover={{ y: -4, scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                  >
+                    <div className="flex items-center gap-3.5">
+                      <div className="w-11 h-11 rounded-xl bg-[#222222] border border-white/[0.08] group-hover:border-[#FF5B3D]/35 flex items-center justify-center text-white/70 group-hover:text-[#FF5B3D] transition-colors duration-300 shadow-sm">
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <span className="text-base font-bold text-white/90 group-hover:text-white transition-colors tracking-wide">
+                        {platform}
+                      </span>
                     </div>
-                    <span className="text-base font-bold text-white/90 group-hover:text-white transition-colors tracking-wide">
-                      {platform}
-                    </span>
-                  </div>
 
-                  <ArrowUpRight className="w-4 h-4 text-white/30 group-hover:text-[#FF5B3D] transition-colors duration-300" />
-                </motion.a>
+                    <ArrowUpRight className="w-4 h-4 text-white/30 group-hover:text-[#FF5B3D] transition-colors duration-300" />
+                  </motion.a>
+                </Magnetic>
               ))}
             </div>
           </motion.div>
@@ -1481,28 +1522,32 @@ function Footer() {
   return (
     <footer className="border-t border-white/[0.06] bg-[#090909] py-12">
       <div className="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-6">
-        <a
-          href="#home"
-          onClick={(e) => { e.preventDefault(); scrollToTop(); }}
-          className="flex items-center"
-        >
-          <img
-            src="/icons/ss-icon-photo.webp"
-            alt="Sushanth Sapare Logo"
-            className="h-8 sm:h-9 w-auto object-contain"
-          />
-        </a>
+        <Magnetic strength={5} halo={10}>
+          <a
+            href="#home"
+            onClick={(e) => { e.preventDefault(); scrollToTop(); }}
+            className="flex items-center"
+          >
+            <img
+              src="/icons/ss-icon-photo.webp"
+              alt="Sushanth Sapare Logo"
+              className="h-8 sm:h-9 w-auto object-contain"
+            />
+          </a>
+        </Magnetic>
 
         <p className="text-[#9E9E9E] text-sm text-center">
           © 2026 | Sushanth Sapare
         </p>
 
-        <button
-          onClick={scrollToTop}
-          className="px-4 py-2 rounded-full bg-[#171717] border border-white/10 hover:border-[#FF5B3D]/50 text-xs text-white font-medium transition-all duration-300 flex items-center gap-1.5"
-        >
-          Back to Top ↑
-        </button>
+        <Magnetic strength={8} halo={10}>
+          <button
+            onClick={scrollToTop}
+            className="px-4 py-2 rounded-full bg-[#171717] border border-white/10 hover:border-[#FF5B3D]/50 text-xs text-white font-medium transition-all duration-300 flex items-center gap-1.5"
+          >
+            Back to Top ↑
+          </button>
+        </Magnetic>
       </div>
     </footer>
   );
