@@ -109,7 +109,7 @@ const PUBLICITY_CAMPAIGNS: CampaignItem[] = [
   {
     id: 5,
     title: "Don Bosko",
-    year: "2026",
+    year: "2027",
     img: "/publicity/don-bosko.webp",
     description: "Onboarding Posters",
   },
@@ -123,14 +123,14 @@ const PUBLICITY_CAMPAIGNS: CampaignItem[] = [
   {
     id: 7,
     title: "Makutam",
-    year: "2026",
+    year: "2027",
     img: "/publicity/makutam-hd.webp",
     description: "Announcement, Wishes & Review Posters",
   },
   {
     id: 8,
     title: "Raakaasa",
-    year: "2026",
+    year: "2027",
     img: "/publicity/raakaasa.webp",
     description: "Onboarding Posters",
   },
@@ -1537,7 +1537,7 @@ function Footer() {
         </Magnetic>
 
         <p className="text-[#9E9E9E] text-sm text-center">
-          © 2026 | Sushanth Sapare
+          © 2027 | Sushanth Sapare
         </p>
 
         <Magnetic strength={8} halo={10}>
