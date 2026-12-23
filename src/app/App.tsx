@@ -10,6 +10,7 @@ import { SectionLabel } from "./components/ui/section-label";
 import { AnimatedCounter } from "./components/ui/animated-counter";
 import { CustomCursor } from "../components/CustomCursor";
 import { ScrollProgress } from "../components/ScrollProgress";
+import { ChromaticText } from "../components/ChromaticText";
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 // DATA & CONSTANTS
@@ -536,7 +537,7 @@ function Hero() {
           </span>
         </motion.div>
 
-        <div className="overflow-hidden pt-5 -mt-5 pb-2 mb-2">
+        <div className="overflow-hidden pt-5 -mt-5 pb-2 px-1 -mx-1 mb-2">
           <motion.h1
             className="font-black leading-[0.86] tracking-tighter text-white"
             style={{
@@ -547,10 +548,10 @@ function Hero() {
             animate={{ y: 0 }}
             transition={{ delay: 0.05, duration: 1, ease: [0.16, 1, 0.3, 1] }}
           >
-            SUSHANTH
+            <ChromaticText text="SUSHANTH" variant="solid" />
           </motion.h1>
         </div>
-        <div className="overflow-hidden pt-5 -mt-5 pb-2 mb-10 lg:mb-14">
+        <div className="overflow-hidden pt-5 -mt-5 pb-2 px-1 -mx-1 mb-10 lg:mb-14">
           <motion.h1
             className="font-black leading-[0.86] tracking-tighter"
             style={{
@@ -563,7 +564,7 @@ function Hero() {
             animate={{ y: 0 }}
             transition={{ delay: 0.15, duration: 1, ease: [0.16, 1, 0.3, 1] }}
           >
-            SAPARE
+            <ChromaticText text="SAPARE" variant="outline" />
           </motion.h1>
         </div>
 
