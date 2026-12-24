@@ -9,12 +9,12 @@ export const NotFound: React.FC = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="relative min-h-screen flex flex-col items-center justify-center px-6 lg:px-12 bg-[#090909] overflow-hidden text-white selection:bg-[#FF5B3D] selection:text-white">
+    <div className="relative min-h-screen flex flex-col items-center justify-center px-6 lg:px-12 marble-hero overflow-hidden text-[#1A1917] selection:bg-[#B88E3D] selection:text-white">
       {/* Background Radial Glow */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
-          background: 'radial-gradient(ellipse 70vw 60vh at 50% 50%, rgba(255,91,61,0.08) 0%, transparent 65%)',
+          background: 'radial-gradient(ellipse 70vw 60vh at 50% 50%, rgba(196,158,78,0.10) 0%, transparent 65%)',
         }}
       />
 
@@ -23,7 +23,7 @@ export const NotFound: React.FC = () => {
         className="absolute inset-0 pointer-events-none"
         style={{
           backgroundImage:
-            'linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px)',
+            'linear-gradient(rgba(138,116,74,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(138,116,74,0.045) 1px, transparent 1px)',
           backgroundSize: '88px 88px',
         }}
         initial={{ opacity: 0 }}
@@ -38,7 +38,7 @@ export const NotFound: React.FC = () => {
           style={{
             fontFamily: DISPLAY_FONT,
             fontSize: 'clamp(12rem, 38vw, 38rem)',
-            WebkitTextStroke: '2px rgba(255,255,255,0.06)',
+            WebkitTextStroke: '2px rgba(184,142,61,0.14)',
             color: 'transparent',
           }}
           initial={{ scale: 0.9, opacity: 0 }}
@@ -54,7 +54,7 @@ export const NotFound: React.FC = () => {
         {/* Animated Title */}
         <div className="overflow-hidden mb-6">
           <motion.h1
-            className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight uppercase leading-[1.05]"
+            className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight uppercase leading-[1.05] text-[#1A1917]"
             style={{ fontFamily: DISPLAY_FONT }}
             initial={{ y: '105%' }}
             animate={{ y: 0 }}
@@ -66,7 +66,7 @@ export const NotFound: React.FC = () => {
 
         {/* Small Paragraph */}
         <motion.p
-          className="text-[#9E9E9E] text-base sm:text-lg max-w-lg mb-10 leading-relaxed"
+          className="text-[#4A4742] text-base sm:text-lg max-w-lg mb-10 leading-relaxed"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3, duration: 0.8 }}
@@ -83,7 +83,7 @@ export const NotFound: React.FC = () => {
         >
           <motion.button
             onClick={() => navigate('/')}
-            className="px-7 py-4 bg-[#FF5B3D] hover:bg-[#ff7b63] text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2.5 transition-all duration-300 shadow-lg shadow-[#FF5B3D]/20 focus:outline-none focus:ring-2 focus:ring-[#FF5B3D]/60 cursor-pointer"
+            className="px-7 py-4 gold-metallic-btn text-[#1A1917] font-bold text-sm rounded-xl flex items-center justify-center gap-2.5 transition-all duration-300 border border-[#8D6821]/30 focus:outline-none focus:ring-2 focus:ring-[#B88E3D]/55 cursor-pointer"
             whileHover={{ scale: 1.02, y: -2 }}
             whileTap={{ scale: 0.98 }}
           >
@@ -98,12 +98,12 @@ export const NotFound: React.FC = () => {
                 document.getElementById('publicity')?.scrollIntoView({ behavior: 'smooth' });
               }, 100);
             }}
-            className="group px-7 py-4 bg-[#171717] border border-white/15 hover:border-[#FF5B3D] text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2.5 transition-all duration-300 shadow-md focus:outline-none focus:ring-2 focus:ring-[#FF5B3D]/60 cursor-pointer"
+            className="group px-7 py-4 marble-panel border border-[#B88E3D]/35 hover:border-[#B88E3D] text-[#1A1917] font-bold text-sm rounded-xl flex items-center justify-center gap-2.5 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#B88E3D]/55 cursor-pointer"
             whileHover={{ scale: 1.02, y: -2 }}
             whileTap={{ scale: 0.98 }}
           >
             <span>View Portfolio</span>
-            <ArrowUpRight className="w-4 h-4 text-white/70 group-hover:text-[#FF5B3D] transition-colors" />
+            <ArrowUpRight className="w-4 h-4 text-[#5E5950] group-hover:text-[#9A7428] transition-colors" />
           </motion.button>
         </motion.div>
       </div>

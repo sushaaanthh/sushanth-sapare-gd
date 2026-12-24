@@ -17,9 +17,9 @@ const POSITION_EASE_SPEED = 11;
 const SETTLE_THRESHOLD = 0.001;
 
 /**
- * Renders display text with a subtle, pointer-tracked RGB chromatic aberration
- * effect driven via CSS custom properties and requestAnimationFrame without
- * triggering React re-renders during pointer movement.
+ * Renders 3D metallic champagne-gold display text with subtle pointer-tracked
+ * optical chromatic dispersion and dynamic lighting reflections driven via CSS
+ * custom properties and requestAnimationFrame without React re-renders.
  */
 export const ChromaticText: React.FC<ChromaticTextProps> = ({
   text,
@@ -47,13 +47,15 @@ export const ChromaticText: React.FC<ChromaticTextProps> = ({
       el.style.setProperty("--ca-bx", "0px");
       el.style.setProperty("--ca-by", "0px");
       el.style.setProperty("--ca-alpha", "0");
+      el.style.setProperty("--gold-lx", "50%");
+      el.style.setProperty("--gold-ly", "50%");
       return;
     }
 
     const dist = Math.min(1, Math.hypot(nx, ny));
     const theta = nx * 1.15 + ny * 0.75;
-    // Displacement stays within ~1.15px–2.6px for restrained editorial aberration
-    const mag = (1.15 + dist * 1.45) * active;
+    // Restrained ~1.1px–2.4px optical dispersion around the 3D gold lettering
+    const mag = (1.1 + dist * 1.3) * active;
 
     const vx = Math.cos(theta) * mag;
     const vy = Math.sin(theta) * mag;
@@ -65,6 +67,10 @@ export const ChromaticText: React.FC<ChromaticTextProps> = ({
     const gx = -vy * 0.55;
     const gy = vx * 0.55;
 
+    // Subtle specular lighting shift across the metallic gold surface
+    const lx = 50 + nx * 16 * active;
+    const ly = 50 + ny * 14 * active;
+
     el.style.setProperty("--ca-rx", `${rx.toFixed(3)}px`);
     el.style.setProperty("--ca-ry", `${ry.toFixed(3)}px`);
     el.style.setProperty("--ca-gx", `${gx.toFixed(3)}px`);
@@ -72,6 +78,8 @@ export const ChromaticText: React.FC<ChromaticTextProps> = ({
     el.style.setProperty("--ca-bx", `${bx.toFixed(3)}px`);
     el.style.setProperty("--ca-by", `${by.toFixed(3)}px`);
     el.style.setProperty("--ca-alpha", active.toFixed(4));
+    el.style.setProperty("--gold-lx", `${lx.toFixed(2)}%`);
+    el.style.setProperty("--gold-ly", `${ly.toFixed(2)}%`);
   };
 
   const stopLoop = () => {
@@ -168,7 +176,6 @@ export const ChromaticText: React.FC<ChromaticTextProps> = ({
       Math.min(1, ((e.clientY - rect.top) / rect.height) * 2 - 1)
     );
 
-    // Align direction immediately when entering from rest so channels separate in place
     if (isEnter && currentRef.current.active < 0.02) {
       currentRef.current.nx = nx;
       currentRef.current.ny = ny;
@@ -199,6 +206,14 @@ export const ChromaticText: React.FC<ChromaticTextProps> = ({
       <span className="chromatic-channels" aria-hidden="true" data-text={text}>
         <span className="chromatic-channel-g">{text}</span>
       </span>
+      <span className="gold-3d-extrude" aria-hidden="true">
+        {text}
+      </span>
+      {variant === "outline" && (
+        <span className="gold-3d-rim" aria-hidden="true">
+          {text}
+        </span>
+      )}
       <span className="chromatic-text__base">{text}</span>
     </span>
   );

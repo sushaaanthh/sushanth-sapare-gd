@@ -12,6 +12,7 @@ import { CustomCursor } from "../components/CustomCursor";
 import { ScrollProgress } from "../components/ScrollProgress";
 import { ChromaticText } from "../components/ChromaticText";
 import { Magnetic } from "../components/Magnetic";
+import { KintsugiSeam } from "../components/KintsugiSeam";
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 // DATA & CONSTANTS
@@ -385,11 +386,11 @@ function Nav() {
     <motion.nav
       className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
       style={{
-        background: scrolled ? "rgba(9, 9, 9, 0.88)" : "rgba(15, 15, 15, 0.65)",
-        backdropFilter: "blur(20px) saturate(180%)",
-        WebkitBackdropFilter: "blur(20px) saturate(180%)",
-        borderBottom: scrolled ? "1px solid rgba(255, 255, 255, 0.08)" : "1px solid rgba(255, 255, 255, 0.05)",
-        boxShadow: scrolled ? "0 10px 30px -10px rgba(0,0,0,0.6)" : "0 4px 20px -5px rgba(0,0,0,0.35)",
+        background: scrolled ? "rgba(249, 246, 239, 0.90)" : "rgba(250, 248, 243, 0.72)",
+        backdropFilter: "blur(20px) saturate(165%)",
+        WebkitBackdropFilter: "blur(20px) saturate(165%)",
+        borderBottom: scrolled ? "1px solid rgba(184, 142, 61, 0.30)" : "1px solid rgba(184, 142, 61, 0.16)",
+        boxShadow: scrolled ? "0 10px 30px -12px rgba(45, 34, 14, 0.10)" : "0 4px 18px -6px rgba(45, 34, 14, 0.05)",
       }}
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
@@ -405,7 +406,7 @@ function Nav() {
             <img
               src="/icons/ss-icon-photo.webp"
               alt="Sushanth Sapare Logo"
-              className="h-8 sm:h-9 w-auto object-contain"
+              className="h-8 sm:h-9 w-auto object-contain rounded-full ring-1 ring-[#B88E3D]/45 shadow-sm"
             />
           </a>
         </Magnetic>
@@ -418,14 +419,17 @@ function Nav() {
                 <a
                   href={`#${item.id}`}
                   onClick={(e) => scrollToSection(e, item.id)}
-                  className={`relative text-sm transition-colors duration-300 tracking-wide py-2 ${isActive ? "text-white font-bold" : "text-white/50 hover:text-white font-medium"
+                  className={`relative text-sm transition-colors duration-300 tracking-wide py-2 ${isActive ? "text-[#1A1917] font-bold" : "text-[#5C574F] hover:text-[#1A1917] font-medium"
                     }`}
                 >
                   {item.label}
                   {isActive && (
                     <motion.div
                       layoutId="activeNavIndicator"
-                      className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#FF5B3D] rounded-full"
+                      className="absolute bottom-0 left-0 right-0 h-0.5 rounded-full"
+                      style={{
+                        background: "linear-gradient(90deg, #8F6C25 0%, #D9B35C 50%, #9E782E 100%)",
+                      }}
                       transition={{ type: "spring", stiffness: 380, damping: 30 }}
                     />
                   )}
@@ -436,7 +440,7 @@ function Nav() {
         </div>
 
         <button
-          className="lg:hidden text-white p-1"
+          className="lg:hidden text-[#1A1917] p-1"
           onClick={() => setOpen(!open)}
           aria-label="Toggle menu"
         >
@@ -447,8 +451,8 @@ function Nav() {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="lg:hidden border-t border-white/5"
-            style={{ background: "rgba(9,9,9,0.98)", backdropFilter: "blur(20px)" }}
+            className="lg:hidden border-t border-[#B88E3D]/20"
+            style={{ background: "rgba(249, 246, 239, 0.97)", backdropFilter: "blur(20px)" }}
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
@@ -459,15 +463,15 @@ function Nav() {
                 <motion.a
                   key={item.id}
                   href={`#${item.id}`}
-                  className="text-3xl font-black text-white flex items-center justify-between"
+                  className="text-3xl font-black text-[#1A1917] flex items-center justify-between"
                   style={{ fontFamily: DISPLAY_FONT }}
                   onClick={(e) => scrollToSection(e, item.id)}
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.05 }}
                 >
-                  <span className={activeId === item.id ? "text-[#FF5B3D]" : "text-white"}>{item.label}</span>
-                  {activeId === item.id && <span className="w-2.5 h-2.5 rounded-full bg-[#FF5B3D]" />}
+                  <span className={activeId === item.id ? "text-[#9A7428]" : "text-[#1A1917]"}>{item.label}</span>
+                  {activeId === item.id && <span className="w-2.5 h-2.5 rounded-full bg-[#B88E3D]" />}
                 </motion.a>
               ))}
             </div>
@@ -509,11 +513,11 @@ function Hero() {
   };
 
   return (
-    <section id="home" className="relative min-h-screen flex flex-col justify-start pt-28 pb-16 md:pt-0 md:justify-end md:pb-24 lg:pt-32 lg:pb-12 bg-[#090909]">
+    <section id="home" className="relative min-h-screen flex flex-col justify-start pt-28 pb-16 md:pt-0 md:justify-end md:pb-24 lg:pt-32 lg:pb-12 marble-hero overflow-hidden">
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
-          background: `radial-gradient(ellipse 70vw 60vh at ${rx * 100}% ${ry * 100}%, rgba(255,91,61,0.07) 0%, transparent 65%)`,
+          background: `radial-gradient(ellipse 68vw 58vh at ${rx * 100}% ${ry * 100}%, rgba(196,158,78,0.10) 0%, transparent 65%)`,
           transition: "background 0.3s",
         }}
       />
@@ -522,9 +526,15 @@ function Hero() {
         className="absolute inset-0 pointer-events-none"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px)",
+            "linear-gradient(rgba(138,116,74,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(138,116,74,0.045) 1px, transparent 1px)",
           backgroundSize: "88px 88px",
         }}
+      />
+
+      {/* Delicate Japanese Kintsugi fracture lines across the marble slab behind hero typography */}
+      <KintsugiSeam
+        variant="hero"
+        className="absolute inset-0 w-full h-full opacity-80 z-[1]"
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 w-full">
@@ -534,15 +544,18 @@ function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3, duration: 0.8 }}
         >
-          <span className="w-2 h-2 rounded-full bg-[#FF5B3D] availability-dot" style={{ boxShadow: "0 0 8px #FF5B3D" }} />
-          <span className="text-[#9E9E9E] text-xs tracking-[0.18em] uppercase font-semibold">
+          <span
+            className="w-2 h-2 rounded-full bg-[#B88E3D] availability-dot"
+            style={{ boxShadow: "0 0 8px rgba(184, 142, 61, 0.65)" }}
+          />
+          <span className="text-[#5E5950] text-xs tracking-[0.18em] uppercase font-semibold">
             Available for projects
           </span>
         </motion.div>
 
         <div className="overflow-hidden pt-5 -mt-5 pb-2 px-1 -mx-1 mb-2">
           <motion.h1
-            className="font-black leading-[0.86] tracking-tighter text-white"
+            className="font-black leading-[0.86] tracking-tighter"
             style={{
               fontFamily: DISPLAY_FONT,
               fontSize: "clamp(3.3rem, 12.35vw, 12.35rem)",
@@ -560,8 +573,6 @@ function Hero() {
             style={{
               fontFamily: DISPLAY_FONT,
               fontSize: "clamp(3.3rem, 12.35vw, 12.35rem)",
-              WebkitTextStroke: "2px rgba(255,255,255,0.22)",
-              color: "transparent",
             }}
             initial={{ y: "105%" }}
             animate={{ y: 0 }}
@@ -577,12 +588,18 @@ function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.65, duration: 0.9 }}
         >
-          <div className="w-1.5 h-8 bg-[#FF5B3D] rounded-full shadow-lg shadow-[#FF5B3D]/50" />
+          <div
+            className="w-1.5 h-8 rounded-full"
+            style={{
+              background: "linear-gradient(180deg, #E7CD89 0%, #B88E3D 55%, #84611E 100%)",
+              boxShadow: "0 2px 10px rgba(184, 142, 61, 0.35)",
+            }}
+          />
           <div className="overflow-hidden h-9 flex items-center">
             <AnimatePresence mode="wait">
               <motion.span
                 key={specialty}
-                className="block text-xl sm:text-2xl font-bold tracking-wide text-white/90 leading-none"
+                className="block text-xl sm:text-2xl font-bold tracking-wide text-[#1A1917]/90 leading-none"
                 initial={{ y: 32, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 exit={{ y: -32, opacity: 0 }}
@@ -613,7 +630,7 @@ function Hero() {
                 e.preventDefault();
                 document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
               }}
-              className="w-full sm:w-auto px-7 py-4 bg-[#FF5B3D] hover:bg-[#ff7b63] text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2.5 transition-all duration-300 shadow-lg shadow-[#FF5B3D]/20 focus:outline-none focus:ring-2 focus:ring-[#FF5B3D]/60 cursor-pointer"
+              className="w-full sm:w-auto px-7 py-4 gold-metallic-btn text-[#1A1917] font-bold text-sm rounded-xl flex items-center justify-center gap-2.5 transition-all duration-300 border border-[#8D6821]/30 focus:outline-none focus:ring-2 focus:ring-[#B88E3D]/55 cursor-pointer"
               whileHover={{ scale: 1.02, y: -2 }}
               whileTap={{ scale: 0.98 }}
             >
@@ -633,12 +650,12 @@ function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="View Resume (opens in a new tab)"
-              className="group w-full sm:w-auto px-7 py-4 bg-[#171717] border border-white/15 hover:border-[#FF5B3D] text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2.5 transition-all duration-300 shadow-md focus:outline-none focus:ring-2 focus:ring-[#FF5B3D]/60 cursor-pointer"
+              className="group w-full sm:w-auto px-7 py-4 marble-panel border border-[#B88E3D]/35 hover:border-[#B88E3D] text-[#1A1917] font-bold text-sm rounded-xl flex items-center justify-center gap-2.5 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#B88E3D]/55 cursor-pointer"
               whileHover={{ scale: 1.02, y: -2 }}
               whileTap={{ scale: 0.98 }}
             >
               <span>View Resume</span>
-              <ExternalLink className="w-4 h-4 text-white/70 group-hover:text-[#FF5B3D] transition-colors" />
+              <ExternalLink className="w-4 h-4 text-[#5E5950] group-hover:text-[#9A7428] transition-colors" />
             </motion.a>
           </Magnetic>
         </motion.div>
@@ -648,7 +665,7 @@ function Hero() {
         {HERO_COLLAGE.map((card, i) => (
           <motion.div
             key={i}
-            className={`absolute rounded-xl overflow-hidden border border-white/10 shadow-2xl bg-[#171717] ${card.className}`}
+            className={`absolute rounded-xl overflow-hidden border border-[#B88E3D]/35 ring-1 ring-white/80 bg-[#FAF8F3] shadow-[0_18px_40px_-14px_rgba(38,29,12,0.22)] ${card.className}`}
             initial={{ opacity: 0, y: 30, scale: 0.9 }}
             animate={{
               opacity: 1,
@@ -668,7 +685,7 @@ function Hero() {
               alt={`Portfolio project sample ${i + 1}`}
               className="w-full object-cover aspect-[3/4]"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
           </motion.div>
         ))}
       </div>
@@ -685,8 +702,12 @@ function About() {
   const isInView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="about" ref={ref} className="py-28 lg:py-44 bg-[#090909]">
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
+    <section id="about" ref={ref} className="relative py-28 lg:py-44 marble-ivory overflow-hidden">
+      <KintsugiSeam
+        variant="corner"
+        className="absolute top-6 right-0 w-[300px] sm:w-[380px] opacity-55"
+      />
+      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
         <SectionLabel label="01 — ABOUT" />
 
         <div className="grid lg:grid-cols-2 gap-14 lg:gap-24 items-start">
@@ -696,31 +717,32 @@ function About() {
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
           >
-            <div className="relative aspect-[3/4] max-w-[460px] rounded-2xl overflow-hidden bg-[#141414]">
+            <div className="relative aspect-[3/4] max-w-[460px] rounded-2xl overflow-hidden bg-[#EFEBE2] border border-[#B88E3D]/30 shadow-[0_24px_48px_-16px_rgba(42,33,18,0.18)]">
               <img
                 src="/about/about-section-photo.webp"
                 alt="Sushanth Sapare"
+                loading="lazy"
                 className="w-full h-full object-cover"
-                style={{ filter: "grayscale(0.85) contrast(1.1)" }}
+                style={{ filter: "grayscale(0.75) contrast(1.06)" }}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#090909]/70 via-[#090909]/10 to-transparent" />
-              <div className="absolute top-5 left-5 w-10 h-10 border-t-[3px] border-l-[3px] border-[#FF5B3D]" />
-              <div className="absolute bottom-5 right-5 w-10 h-10 border-b-[3px] border-r-[3px] border-[#FF5B3D]" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#1A1917]/35 via-transparent to-transparent" />
+              <div className="absolute top-5 left-5 w-10 h-10 border-t-[2.5px] border-l-[2.5px] border-[#DFC078]" />
+              <div className="absolute bottom-5 right-5 w-10 h-10 border-b-[2.5px] border-r-[2.5px] border-[#DFC078]" />
             </div>
 
             <motion.div
-              className="absolute -bottom-4 lg:-right-8 right-0 bg-[#171717] border border-white/[0.08] rounded-2xl px-6 py-5"
+              className="absolute -bottom-4 lg:-right-8 right-0 marble-panel border border-[#B88E3D]/35 rounded-2xl px-6 py-5"
               initial={{ opacity: 0, scale: 0.85 }}
               animate={isInView ? { opacity: 1, scale: 1 } : {}}
               transition={{ delay: 0.5, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             >
               <div
-                className="text-4xl font-black text-[#FF5B3D] leading-none"
+                className="text-4xl font-black gold-heading-accent leading-none"
                 style={{ fontFamily: DISPLAY_FONT }}
               >
                 <AnimatedCounter value={3} suffix="+" />
               </div>
-              <div className="text-xs text-[#9E9E9E] mt-1 whitespace-nowrap">Years of Excellence</div>
+              <div className="text-xs text-[#5E5950] font-medium mt-1 whitespace-nowrap">Years of Excellence</div>
             </motion.div>
           </motion.div>
 
@@ -730,34 +752,34 @@ function About() {
             transition={{ duration: 0.9, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
           >
             <h2
-              className="font-black leading-[0.88] tracking-tight text-white mb-8"
+              className="font-black leading-[0.88] tracking-tight text-[#1A1917] mb-8"
               style={{
                 fontFamily: DISPLAY_FONT,
                 fontSize: "clamp(2.8rem, 6vw, 5.5rem)",
               }}
             >
               CRAFTING<br />
-              <span className="text-[#FF5B3D]">CINEMA</span><br />
+              <span className="gold-heading-accent">CINEMA</span><br />
               IN PIXELS
             </h2>
 
-            <p className="text-[#9E9E9E] text-lg leading-relaxed mb-5">
+            <p className="text-[#4A4742] text-lg leading-relaxed mb-5">
               Creative Graphic Designer with 3+ years of experience specializing in film publicity, entertainment marketing, branding, and social media campaigns.
             </p>
-            <p className="text-[#9E9E9E] text-lg leading-relaxed mb-9">
+            <p className="text-[#5E5950] text-lg leading-relaxed mb-9">
               Worked with production houses, entertainment brands, startups, and educational institutions; creating movie posters, film campaigns, brand identities, and motion graphics that tell stories before a word is read.
             </p>
 
             <div className="grid grid-cols-2 gap-x-8 gap-y-8">
               {STATS.map((stat) => (
-                <div key={stat.label} className="border-l-2 border-[#FF5B3D]/25 pl-5">
+                <div key={stat.label} className="border-l-2 border-[#B88E3D]/35 pl-5">
                   <div
-                    className="font-black text-white leading-none mb-1.5"
+                    className="font-black text-[#1A1917] leading-none mb-1.5"
                     style={{ fontFamily: DISPLAY_FONT, fontSize: "clamp(2rem, 4vw, 3.5rem)" }}
                   >
                     <AnimatedCounter value={stat.value} suffix={stat.suffix} />
                   </div>
-                  <div className="text-[#9E9E9E] text-sm">{stat.label}</div>
+                  <div className="text-[#5E5950] text-sm">{stat.label}</div>
                 </div>
               ))}
             </div>
@@ -784,7 +806,7 @@ const PublicityCampaignCard: React.FC<{
   return (
     <motion.div
       ref={ref}
-      className="relative rounded-2xl overflow-hidden cursor-pointer bg-[#171717] group shadow-xl"
+      className="relative rounded-2xl overflow-hidden cursor-pointer marble-card-elevated border border-[#B88E3D]/25 hover:border-[#B88E3D]/65 group transition-colors duration-300"
       initial={{ opacity: 0, y: 28 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ delay: index * 0.05, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
@@ -797,14 +819,15 @@ const PublicityCampaignCard: React.FC<{
         <motion.img
           src={campaign.img}
           alt={campaign.title}
+          loading="lazy"
           className="w-full h-full object-cover"
           animate={{ scale: hovered ? 1.07 : 1 }}
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
 
         <div className="absolute bottom-0 left-0 right-0 p-6 flex flex-col justify-end">
-          <span className="text-xs font-bold text-[#FF5B3D] tracking-widest uppercase mb-1.5">
+          <span className="text-xs font-bold text-[#EAD08E] tracking-widest uppercase mb-1.5">
             {campaign.year}
           </span>
           <h3
@@ -813,18 +836,18 @@ const PublicityCampaignCard: React.FC<{
           >
             {campaign.title}
           </h3>
-          <p className="text-xs sm:text-sm text-white/70 leading-relaxed font-medium line-clamp-2">
+          <p className="text-xs sm:text-sm text-white/80 leading-relaxed font-medium line-clamp-2">
             {campaign.description}
           </p>
         </div>
 
         <motion.div
-          className="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center"
-          style={{ background: "rgba(255,255,255,0.12)", backdropFilter: "blur(8px)", border: "1px solid rgba(255,255,255,0.2)" }}
+          className="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center shadow-sm"
+          style={{ background: "rgba(250, 248, 243, 0.88)", backdropFilter: "blur(8px)", border: "1px solid rgba(184, 142, 61, 0.45)" }}
           animate={{ opacity: hovered ? 1 : 0, scale: hovered ? 1 : 0.6 }}
           transition={{ duration: 0.3 }}
         >
-          <ArrowUpRight className="w-4 h-4 text-white" />
+          <ArrowUpRight className="w-4 h-4 text-[#1A1917]" />
         </motion.div>
       </div>
     </motion.div>
@@ -845,21 +868,21 @@ function PublicityCampaigns() {
   }, [selected]);
 
   return (
-    <section id="publicity" className="py-28 lg:py-44 bg-[#090909]">
+    <section id="publicity" className="py-28 lg:py-44 marble-gallery">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <SectionLabel label="02 — PUBLICITY CAMPAIGNS" />
 
         <div className="flex flex-col lg:flex-row items-start justify-between gap-8 mb-14 lg:mb-20">
           <div>
             <h2
-              className="font-black leading-[0.88] tracking-tight text-white"
+              className="font-black leading-[0.88] tracking-tight text-[#1A1917]"
               style={{ fontFamily: DISPLAY_FONT, fontSize: "clamp(2.8rem, 6vw, 5.5rem)" }}
             >
               FILM PUBLICITY<br />
-              <span className="text-[#FF5B3D]">ARCHIVE</span>
+              <span className="gold-heading-accent">ARCHIVE</span>
             </h2>
           </div>
-          <p className="text-[#9E9E9E] text-lg leading-relaxed max-w-md lg:self-end">
+          <p className="text-[#4A4742] text-lg leading-relaxed max-w-md lg:self-end">
             A dedicated showcase of theatrical campaign posters and visual publicity designed for blockbuster feature films.
           </p>
         </div>
@@ -886,7 +909,7 @@ function PublicityCampaigns() {
             exit={{ opacity: 0 }}
           >
             <div
-              className="absolute inset-0 bg-black/90 backdrop-blur-md cursor-pointer"
+              className="absolute inset-0 bg-[#14120F]/92 backdrop-blur-md cursor-pointer"
               onClick={() => setSelected(null)}
             />
             <Magnetic
@@ -896,7 +919,7 @@ function PublicityCampaigns() {
             >
               <button
                 onClick={() => setSelected(null)}
-                className="w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-white transition-colors"
+                className="w-11 h-11 rounded-full bg-[#FAF8F3]/15 hover:bg-[#FAF8F3]/25 border border-[#DFC078]/45 flex items-center justify-center text-white transition-colors"
                 aria-label="Close modal"
               >
                 <X className="w-6 h-6" />
@@ -910,7 +933,7 @@ function PublicityCampaigns() {
               exit={{ scale: 0.94, y: 16 }}
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
             >
-              <div className="overflow-hidden rounded-2xl shadow-2xl max-h-[80vh] border border-white/10 pointer-events-auto">
+              <div className="overflow-hidden rounded-2xl shadow-2xl max-h-[80vh] border border-[#DFC078]/35 pointer-events-auto">
                 <img
                   src={selected.img}
                   alt={selected.title}
@@ -947,21 +970,21 @@ function SocialMediaCampaigns() {
   };
 
   return (
-    <section id="campaigns" className="py-28 lg:py-44" style={{ background: "#0d0d0d" }}>
+    <section id="campaigns" className="py-28 lg:py-44 marble-gallery relative">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <SectionLabel label="03 — SOCIAL MEDIA CAMPAIGNS" />
 
         <div className="flex flex-col lg:flex-row items-start justify-between gap-8 mb-14 lg:mb-20">
           <div>
             <h2
-              className="font-black leading-[0.88] tracking-tight text-white"
+              className="font-black leading-[0.88] tracking-tight text-[#1A1917]"
               style={{ fontFamily: DISPLAY_FONT, fontSize: "clamp(2.8rem, 6vw, 5.5rem)" }}
             >
               SOCIAL MEDIA<br />
-              <span className="text-[#FF5B3D]">CAMPAIGNS</span>
+              <span className="gold-heading-accent">CAMPAIGNS</span>
             </h2>
           </div>
-          <p className="text-[#9E9E9E] text-lg leading-relaxed max-w-md lg:self-end">
+          <p className="text-[#4A4742] text-lg leading-relaxed max-w-md lg:self-end">
             A curated showcase of comprehensive social media campaigns and digital strategies designed for leading film production houses, networking apps, and educational institutions.
           </p>
         </div>
@@ -974,48 +997,48 @@ function SocialMediaCampaigns() {
             return (
               <motion.div
                 key={brandItem.id}
-                className="bg-[#171717] border border-white/[0.08] rounded-3xl p-6 lg:p-8 flex flex-col justify-between group overflow-hidden"
+                className="marble-card-elevated border border-[#B88E3D]/25 rounded-3xl p-6 lg:p-8 flex flex-col justify-between group overflow-hidden"
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ delay: i * 0.1, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                whileHover={{ borderColor: "rgba(255, 91, 61, 0.35)" }}
+                whileHover={{ borderColor: "rgba(184, 142, 61, 0.62)" }}
               >
                 <div>
                   {/* Clean Brand Header */}
                   <div className="mb-6">
-                    <h3 className="text-2xl font-bold text-white leading-snug tracking-wide mb-1.5">
+                    <h3 className="text-2xl font-bold text-[#1A1917] leading-snug tracking-wide mb-1.5">
                       {brandItem.brand}
                     </h3>
-                    <span className="text-xs font-semibold uppercase tracking-widest text-[#FF5B3D]">
+                    <span className="text-xs font-semibold uppercase tracking-widest text-[#9A7428]">
                       {brandItem.type}
                     </span>
                   </div>
                 </div>
 
                 {/* Interactive Carousel */}
-                <div className="bg-[#101010] border border-white/[0.05] rounded-2xl p-4 overflow-hidden">
+                <div className="bg-[#EFECE4]/75 border border-[#B88E3D]/20 rounded-2xl p-4 overflow-hidden">
                   <div className="flex items-center justify-between mb-3">
-                    <span className="text-xs font-semibold text-white/50 tracking-wider uppercase">
+                    <span className="text-xs font-semibold text-[#5E5950] tracking-wider uppercase">
                       Campaign Showcase
                     </span>
                     <div className="flex items-center gap-1">
                       <Magnetic strength={5} halo={4}>
                         <button
                           onClick={() => prevSlide(brandItem.id, brandItem.images.length)}
-                          className="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-white/70 hover:text-white transition-colors"
+                          className="p-1.5 rounded-lg bg-white/80 hover:bg-white border border-[#B88E3D]/25 text-[#4A4742] hover:text-[#1A1917] transition-colors shadow-xs"
                           aria-label="Previous slide"
                         >
                           <ChevronLeft className="w-4 h-4" />
                         </button>
                       </Magnetic>
-                      <span className="text-xs text-white/60 px-2 font-mono">
+                      <span className="text-xs text-[#5E5950] px-2 font-mono">
                         {currentSlide + 1} / {brandItem.images.length}
                       </span>
                       <Magnetic strength={5} halo={4}>
                         <button
                           onClick={() => nextSlide(brandItem.id, brandItem.images.length)}
-                          className="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-white/70 hover:text-white transition-colors"
+                          className="p-1.5 rounded-lg bg-white/80 hover:bg-white border border-[#B88E3D]/25 text-[#4A4742] hover:text-[#1A1917] transition-colors shadow-xs"
                           aria-label="Next slide"
                         >
                           <ChevronRight className="w-4 h-4" />
@@ -1024,12 +1047,13 @@ function SocialMediaCampaigns() {
                     </div>
                   </div>
 
-                  <div className="relative aspect-[4/5] rounded-xl overflow-hidden bg-black group/carousel" style={{ aspectRatio: "4/5" }}>
+                  <div className="relative aspect-[4/5] rounded-xl overflow-hidden bg-[#E5E0D5] border border-[#B88E3D]/15 group/carousel" style={{ aspectRatio: "4/5" }}>
                     <AnimatePresence mode="wait">
                       <motion.img
                         key={currentSlide}
                         src={activeImage}
                         alt={`${brandItem.brand} slide ${currentSlide + 1}`}
+                        loading="lazy"
                         className="w-full h-full object-cover transition-transform duration-700 group-hover/carousel:scale-1.05"
                         initial={{ opacity: 0, scale: 1.05 }}
                         animate={{ opacity: 1, scale: 1 }}
@@ -1064,7 +1088,7 @@ const FanArtCard: React.FC<{
   return (
     <motion.div
       ref={ref}
-      className="relative rounded-2xl overflow-hidden cursor-pointer bg-[#171717] group shadow-xl"
+      className="relative rounded-2xl overflow-hidden cursor-pointer marble-card-elevated border border-[#B88E3D]/25 hover:border-[#B88E3D]/65 group transition-colors duration-300"
       initial={{ opacity: 0, y: 28 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ delay: index * 0.05, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
@@ -1077,11 +1101,12 @@ const FanArtCard: React.FC<{
         <motion.img
           src={art.img}
           alt={art.title}
+          loading="lazy"
           className="w-full h-full object-cover"
           animate={{ scale: hovered ? 1.07 : 1 }}
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/88 via-black/18 to-transparent" />
 
         <div className="absolute bottom-0 left-0 right-0 p-6 flex flex-col justify-end">
           <h3
@@ -1093,12 +1118,12 @@ const FanArtCard: React.FC<{
         </div>
 
         <motion.div
-          className="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center"
-          style={{ background: "rgba(255,255,255,0.12)", backdropFilter: "blur(8px)", border: "1px solid rgba(255,255,255,0.2)" }}
+          className="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center shadow-sm"
+          style={{ background: "rgba(250, 248, 243, 0.88)", backdropFilter: "blur(8px)", border: "1px solid rgba(184, 142, 61, 0.45)" }}
           animate={{ opacity: hovered ? 1 : 0, scale: hovered ? 1 : 0.6 }}
           transition={{ duration: 0.3 }}
         >
-          <ArrowUpRight className="w-4 h-4 text-white" />
+          <ArrowUpRight className="w-4 h-4 text-[#1A1917]" />
         </motion.div>
       </div>
     </motion.div>
@@ -1119,21 +1144,21 @@ function FanArts() {
   }, [selected]);
 
   return (
-    <section id="fan-arts" className="py-28 lg:py-44 bg-[#090909]">
+    <section id="fan-arts" className="py-28 lg:py-44 marble-gallery">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <SectionLabel label="04 — FAN ARTS" />
 
         <div className="flex flex-col lg:flex-row items-start justify-between gap-8 mb-14 lg:mb-20">
           <div>
             <h2
-              className="font-black leading-[0.88] tracking-tight text-white"
+              className="font-black leading-[0.88] tracking-tight text-[#1A1917]"
               style={{ fontFamily: DISPLAY_FONT, fontSize: "clamp(2.8rem, 6vw, 5.5rem)" }}
             >
               FAN<br />
-              <span className="text-[#FF5B3D]">ARTS</span>
+              <span className="gold-heading-accent">ARTS</span>
             </h2>
           </div>
-          <p className="text-[#9E9E9E] text-lg leading-relaxed max-w-md lg:self-end">
+          <p className="text-[#4A4742] text-lg leading-relaxed max-w-md lg:self-end">
             A curated collection of personal fan art projects, concept posters, and creative explorations inspired by cinema, pop culture, and digital illustration.
           </p>
         </div>
@@ -1160,7 +1185,7 @@ function FanArts() {
             exit={{ opacity: 0 }}
           >
             <div
-              className="absolute inset-0 bg-black/90 backdrop-blur-md cursor-pointer"
+              className="absolute inset-0 bg-[#14120F]/92 backdrop-blur-md cursor-pointer"
               onClick={() => setSelected(null)}
             />
             <Magnetic
@@ -1170,7 +1195,7 @@ function FanArts() {
             >
               <button
                 onClick={() => setSelected(null)}
-                className="w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-white transition-colors"
+                className="w-11 h-11 rounded-full bg-[#FAF8F3]/15 hover:bg-[#FAF8F3]/25 border border-[#DFC078]/45 flex items-center justify-center text-white transition-colors"
                 aria-label="Close modal"
               >
                 <X className="w-6 h-6" />
@@ -1184,7 +1209,7 @@ function FanArts() {
               exit={{ scale: 0.94, y: 16 }}
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
             >
-              <div className="overflow-hidden rounded-2xl shadow-2xl max-h-[80vh] border border-white/10 pointer-events-auto">
+              <div className="overflow-hidden rounded-2xl shadow-2xl max-h-[80vh] border border-[#DFC078]/35 pointer-events-auto">
                 <img
                   src={selected.img}
                   alt={selected.title}
@@ -1214,14 +1239,14 @@ function Skills() {
   const isInView = useInView(ref, { once: true, margin: "-60px" });
 
   return (
-    <section id="skills" ref={ref} className="py-28 lg:py-44 bg-[#090909] relative overflow-hidden">
-      {/* Extremely subtle background texture and glow */}
-      <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-[#FF5B3D]/[0.025] rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-[#FF5B3D]/[0.02] rounded-full blur-[120px] pointer-events-none" />
+    <section id="skills" ref={ref} className="py-28 lg:py-44 marble-ivory relative overflow-hidden">
+      {/* Soft architectural studio lighting and subtle mineral grid */}
+      <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-[#C69E49]/[0.05] rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-[#C69E49]/[0.04] rounded-full blur-[120px] pointer-events-none" />
       <div
-        className="absolute inset-0 opacity-[0.015] pointer-events-none"
+        className="absolute inset-0 opacity-[0.03] pointer-events-none"
         style={{
-          backgroundImage: "linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)",
+          backgroundImage: "linear-gradient(to right, #8A6723 1px, transparent 1px), linear-gradient(to bottom, #8A6723 1px, transparent 1px)",
           backgroundSize: "64px 64px",
         }}
       />
@@ -1232,18 +1257,18 @@ function Skills() {
           <div className="lg:col-span-5 lg:sticky lg:top-36">
             <SectionLabel label="05 — SKILLS" />
             <h2
-              className="font-black leading-[0.88] tracking-tight text-white mb-6"
+              className="font-black leading-[0.88] tracking-tight text-[#1A1917] mb-6"
               style={{ fontFamily: DISPLAY_FONT, fontSize: "clamp(2.8rem, 6vw, 5.5rem)" }}
             >
               EXPERTISE &<br />
-              <span className="text-[#FF5B3D]">CRAFT</span>
+              <span className="gold-heading-accent">CRAFT</span>
             </h2>
-            <p className="text-[#9E9E9E] text-lg leading-relaxed max-w-md">
+            <p className="text-[#4A4742] text-lg leading-relaxed max-w-md">
               Specialized tools and creative methodologies honed across industry-leading Adobe design software, interactive UI/UX environments, and visual storytelling disciplines.
             </p>
           </div>
 
-          {/* Right Column: Staggered Category Cards Grid */}
+          {/* Right Column: Staggered Marble Panels Grid */}
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-8 items-start">
             {SKILL_GROUPS.map((group, gIdx) => (
               <motion.div
@@ -1254,39 +1279,45 @@ function Skills() {
                 whileHover={{
                   y: -6,
                   rotate: gIdx % 2 === 0 ? 1 : -1,
-                  boxShadow: "0 20px 40px -10px rgba(0, 0, 0, 0.8)",
+                  boxShadow: "0 22px 44px -14px rgba(42, 33, 18, 0.18)",
                 }}
-                className={`bg-[#141414] border border-white/[0.08] hover:border-[#FF5B3D]/40 rounded-3xl p-7 sm:p-8 transition-all duration-300 relative overflow-hidden group ${gIdx % 2 === 1 ? "sm:mt-12" : ""
+                className={`marble-panel border border-[#B88E3D]/28 hover:border-[#B88E3D]/65 rounded-3xl p-7 sm:p-8 transition-all duration-300 relative overflow-hidden group ${gIdx % 2 === 1 ? "sm:mt-12" : ""
                   }`}
               >
+                {/* Delicate Kintsugi gold corner accent */}
+                <KintsugiSeam
+                  variant="corner"
+                  className="absolute -top-3 -right-3 w-28 opacity-45"
+                />
+
                 {/* Large category title */}
                 <h3
-                  className="font-black text-white leading-tight mb-2 tracking-wide"
+                  className="font-black gold-heading-accent leading-tight mb-2 tracking-wide relative z-10"
                   style={{ fontFamily: DISPLAY_FONT, fontSize: "clamp(1.75rem, 3vw, 2.3rem)" }}
                 >
                   {group.category}
                 </h3>
 
                 {/* Short one-line description */}
-                <p className="text-xs sm:text-sm text-[#9E9E9E] leading-relaxed mb-5">
+                <p className="text-xs sm:text-sm text-[#5E5950] leading-relaxed mb-5 relative z-10">
                   {group.description}
                 </p>
 
                 {/* Divider */}
-                <div className="w-full h-px bg-white/[0.08] group-hover:bg-[#FF5B3D]/30 transition-colors duration-300 mb-6" />
+                <div className="w-full h-px bg-[#B88E3D]/20 group-hover:bg-[#B88E3D]/45 transition-colors duration-300 mb-6" />
 
                 {/* Skill chips */}
-                <div className="flex flex-wrap gap-2.5">
+                <div className="flex flex-wrap gap-2.5 relative z-10">
                   {group.skills.map((skill) => (
                     <motion.div
                       key={`${group.category}-${skill}`}
-                      className="px-4.5 py-2.5 rounded-xl bg-[#1b1b1b] border border-white/[0.08] text-xs sm:text-sm font-semibold text-white/90 cursor-default transition-all duration-300 shadow-sm"
+                      className="px-4.5 py-2.5 rounded-xl bg-[#FAF8F3]/92 border border-[#B88E3D]/25 text-xs sm:text-sm font-semibold text-[#1A1917] cursor-default transition-all duration-300 shadow-[0_2px_6px_rgba(42,33,18,0.05)]"
                       whileHover={{
                         y: -3,
                         scale: 1.03,
-                        borderColor: "rgba(255, 91, 61, 0.5)",
-                        backgroundColor: "#222222",
-                        boxShadow: "0 6px 16px -4px rgba(255, 91, 61, 0.18)",
+                        borderColor: "rgba(184, 142, 61, 0.68)",
+                        backgroundColor: "#FFFFFF",
+                        boxShadow: "0 8px 18px -6px rgba(138, 103, 35, 0.22)",
                       }}
                     >
                       {skill}
@@ -1311,17 +1342,21 @@ function Experience() {
   const isInView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="experience" ref={ref} className="py-28 lg:py-44" style={{ background: "#0d0d0d" }}>
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
+    <section id="experience" ref={ref} className="relative py-28 lg:py-44 marble-experience overflow-hidden">
+      <KintsugiSeam
+        variant="corner"
+        className="absolute bottom-6 left-0 w-[320px] opacity-50 rotate-180"
+      />
+      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
         <SectionLabel label="06 — EXPERIENCE" />
 
         <div className="grid lg:grid-cols-2 gap-14 lg:gap-24">
           <h2
-            className="font-black leading-[0.88] tracking-tight text-white"
+            className="font-black leading-[0.88] tracking-tight text-[#1A1917]"
             style={{ fontFamily: DISPLAY_FONT, fontSize: "clamp(2.8rem, 6vw, 5.5rem)" }}
           >
             CAREER<br />
-            <span className="text-[#FF5B3D]">TIMELINE</span>
+            <span className="gold-heading-accent">TIMELINE</span>
           </h2>
 
           <div className="space-y-0">
@@ -1335,16 +1370,23 @@ function Experience() {
               >
                 <div className="flex flex-col items-center flex-shrink-0">
                   <motion.div
-                    className="w-3.5 h-3.5 rounded-full bg-[#FF5B3D] mt-1.5 flex-shrink-0"
-                    style={{ boxShadow: "0 0 12px rgba(255,91,61,0.6)" }}
+                    className="w-4 h-4 rounded-full mt-1.5 flex-shrink-0 ring-2 ring-[#FAF8F3]"
+                    style={{
+                      background: "linear-gradient(135deg, #F5E5B2 0%, #C69E49 55%, #84601E 100%)",
+                      boxShadow: "0 0 12px rgba(184, 142, 61, 0.45), inset 0 1px 1px rgba(255,255,255,0.65)",
+                    }}
                     initial={{ scale: 0 }}
                     animate={isInView ? { scale: 1 } : {}}
                     transition={{ delay: 0.3 + i * 0.2, duration: 0.4 }}
                   />
                   {i < EXPERIENCE_TIMELINE.length - 1 && (
                     <motion.div
-                      className="w-px bg-[#FF5B3D]/25 my-2 flex-1"
-                      style={{ originY: 0, minHeight: "80px" }}
+                      className="w-[1.5px] my-2 flex-1"
+                      style={{
+                        background: "linear-gradient(180deg, rgba(184,142,61,0.65) 0%, rgba(184,142,61,0.20) 100%)",
+                        originY: 0,
+                        minHeight: "80px",
+                      }}
                       initial={{ scaleY: 0 }}
                       animate={isInView ? { scaleY: 1 } : {}}
                       transition={{ delay: 0.5 + i * 0.2, duration: 0.8 }}
@@ -1353,24 +1395,24 @@ function Experience() {
                 </div>
 
                 <div className="pb-16">
-                  <div className="text-xs text-[#FF5B3D] font-bold tracking-[0.18em] uppercase mb-2">
+                  <div className="text-xs text-[#9A7428] font-bold tracking-[0.18em] uppercase mb-2">
                     {item.period}
                   </div>
                   <h3
-                    className="font-black text-white mb-1"
+                    className="font-black text-[#1A1917] mb-1"
                     style={{ fontFamily: DISPLAY_FONT, fontSize: "clamp(1.8rem, 3.2vw, 2.8rem)" }}
                   >
                     {item.company}
                   </h3>
-                  <p className="text-[#9E9E9E] font-medium text-base mb-4">{item.role}</p>
-                  <p className="text-white/70 text-sm sm:text-base leading-relaxed mb-6">
+                  <p className="text-[#5E5950] font-medium text-base mb-4">{item.role}</p>
+                  <p className="text-[#3E3B36] text-sm sm:text-base leading-relaxed mb-6">
                     {item.descriptionPlaceholder}
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {item.highlights.map((h) => (
                       <span
                         key={h}
-                        className="text-xs font-semibold px-3.5 py-1.5 bg-[#171717] border border-white/[0.08] rounded-full text-white/70"
+                        className="text-xs font-semibold px-3.5 py-1.5 bg-[#FAF8F3]/85 border border-[#B88E3D]/25 rounded-full text-[#4A4742] shadow-[0_1px_4px_rgba(42,33,18,0.05)]"
                       >
                         {h}
                       </span>
@@ -1395,7 +1437,7 @@ function Contact() {
   const isInView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="contact" ref={ref} className="relative py-28 lg:py-44 bg-[#090909] overflow-hidden">
+    <section id="contact" ref={ref} className="relative py-28 lg:py-44 marble-contact overflow-hidden">
       <div
         className="absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none select-none"
         aria-hidden
@@ -1405,7 +1447,7 @@ function Contact() {
           style={{
             fontFamily: DISPLAY_FONT,
             fontSize: "clamp(8rem, 22vw, 20rem)",
-            color: "rgba(255,255,255,0.015)",
+            color: "rgba(140, 114, 62, 0.045)",
           }}
         >
           CONTACT
@@ -1422,35 +1464,39 @@ function Contact() {
             transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
           >
             <h2
-              className="font-black leading-[0.88] tracking-tight text-white mb-8"
+              className="font-black leading-[0.88] tracking-tight text-[#1A1917] mb-8"
               style={{ fontFamily: DISPLAY_FONT, fontSize: "clamp(2.4rem, 5vw, 5rem)" }}
             >
               LET'S CREATE<br />
               SOMETHING<br />
-              <span className="text-[#FF5B3D]">MEMORABLE.</span>
+              <span className="gold-heading-accent">MEMORABLE.</span>
             </h2>
-            <p className="text-[#9E9E9E] text-lg leading-relaxed">
+            <p className="text-[#4A4742] text-lg leading-relaxed">
               Open to theatrical film campaigns, brand identity overhauls, motion graphics work, and creative collaborations. Let's make every frame extraordinary.
             </p>
           </motion.div>
 
-          {/* Right Side: Premium Contact Card */}
+          {/* Right Side: Polished Marble & Gold Contact Card */}
           <motion.div
-            className="bg-[#141414] border border-white/[0.08] rounded-3xl p-8 sm:p-10 shadow-2xl flex flex-col justify-between"
+            className="marble-panel border border-[#B88E3D]/30 rounded-3xl p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden"
             initial={{ opacity: 0, x: 30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
           >
-            <div className="mb-8 sm:mb-10">
-              <span className="text-xs font-mono font-bold tracking-[0.2em] uppercase text-[#FF5B3D] block mb-2">
+            <KintsugiSeam
+              variant="corner"
+              className="absolute -top-4 -right-4 w-36 opacity-45"
+            />
+            <div className="mb-8 sm:mb-10 relative z-10">
+              <span className="text-xs font-mono font-bold tracking-[0.2em] uppercase text-[#9A7428] block mb-2">
                 GET IN TOUCH
               </span>
-              <p className="text-sm sm:text-base text-[#9E9E9E] leading-relaxed">
+              <p className="text-sm sm:text-base text-[#5E5950] leading-relaxed">
                 Feel free to reach out through any of the platforms below.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 relative z-10">
               {[
                 {
                   platform: "LinkedIn",
@@ -1484,21 +1530,21 @@ function Contact() {
                     href={url}
                     target={url.startsWith("http") ? "_blank" : undefined}
                     rel={url.startsWith("http") ? "noopener noreferrer" : undefined}
-                    className="group w-full p-5 bg-[#1b1b1b] border border-white/[0.08] hover:border-[#FF5B3D]/45 rounded-2xl flex items-center justify-between transition-all duration-300 cursor-pointer shadow-md hover:shadow-lg"
+                    className="group w-full p-5 bg-[#FCFBF8]/90 border border-[#B88E3D]/25 hover:border-[#B88E3D]/70 rounded-2xl flex items-center justify-between transition-all duration-300 cursor-pointer shadow-[0_6px_18px_-8px_rgba(42,33,18,0.10)] hover:shadow-[0_12px_26px_-10px_rgba(138,103,35,0.22)]"
                     whileHover={{ y: -4, scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                     transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
                   >
                     <div className="flex items-center gap-3.5">
-                      <div className="w-11 h-11 rounded-xl bg-[#222222] border border-white/[0.08] group-hover:border-[#FF5B3D]/35 flex items-center justify-center text-white/70 group-hover:text-[#FF5B3D] transition-colors duration-300 shadow-sm">
+                      <div className="w-11 h-11 rounded-xl bg-[#F4EFE4] border border-[#B88E3D]/25 group-hover:border-[#B88E3D]/60 flex items-center justify-center text-[#5E5950] group-hover:text-[#9A7428] transition-colors duration-300 shadow-xs">
                         <Icon className="w-5 h-5" />
                       </div>
-                      <span className="text-base font-bold text-white/90 group-hover:text-white transition-colors tracking-wide">
+                      <span className="text-base font-bold text-[#1A1917] group-hover:text-[#1A1917] transition-colors tracking-wide">
                         {platform}
                       </span>
                     </div>
 
-                    <ArrowUpRight className="w-4 h-4 text-white/30 group-hover:text-[#FF5B3D] transition-colors duration-300" />
+                    <ArrowUpRight className="w-4 h-4 text-[#8C8478] group-hover:text-[#9A7428] transition-colors duration-300" />
                   </motion.a>
                 </Magnetic>
               ))}
@@ -1520,7 +1566,7 @@ function Footer() {
   };
 
   return (
-    <footer className="border-t border-white/[0.06] bg-[#090909] py-12">
+    <footer className="border-t border-[#B88E3D]/25 marble-ivory py-12">
       <div className="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-6">
         <Magnetic strength={5} halo={10}>
           <a
@@ -1531,19 +1577,19 @@ function Footer() {
             <img
               src="/icons/ss-icon-photo.webp"
               alt="Sushanth Sapare Logo"
-              className="h-8 sm:h-9 w-auto object-contain"
+              className="h-8 sm:h-9 w-auto object-contain rounded-full ring-1 ring-[#B88E3D]/45 shadow-sm"
             />
           </a>
         </Magnetic>
 
-        <p className="text-[#9E9E9E] text-sm text-center">
+        <p className="text-[#5E5950] text-sm text-center">
           © 2027 | Sushanth Sapare
         </p>
 
         <Magnetic strength={8} halo={10}>
           <button
             onClick={scrollToTop}
-            className="px-4 py-2 rounded-full bg-[#171717] border border-white/10 hover:border-[#FF5B3D]/50 text-xs text-white font-medium transition-all duration-300 flex items-center gap-1.5"
+            className="px-4 py-2 rounded-full marble-panel border border-[#B88E3D]/30 hover:border-[#B88E3D]/70 text-xs text-[#1A1917] font-medium transition-all duration-300 flex items-center gap-1.5"
           >
             Back to Top ↑
           </button>
@@ -1559,18 +1605,22 @@ function Footer() {
 
 export default function App() {
   return (
-    <div className="bg-[#090909] text-white min-h-screen overflow-x-hidden" style={{ fontFamily: "'Manrope', sans-serif" }}>
+    <div className="marble-hero text-[#1A1917] min-h-screen overflow-x-hidden" style={{ fontFamily: "'Manrope', sans-serif" }}>
       <CustomCursor />
       <ScrollProgress />
       <GrainOverlay />
       <Nav />
       <Hero />
+      <KintsugiSeam variant="divider" className="-my-4 z-10" />
       <About />
+      <KintsugiSeam variant="divider" className="-my-4 z-10" />
       <PublicityCampaigns />
       <SocialMediaCampaigns />
       <FanArts />
+      <KintsugiSeam variant="divider" className="-my-4 z-10" />
       <Skills />
       <Experience />
+      <KintsugiSeam variant="divider" className="-my-4 z-10" />
       <Contact />
       <Footer />
     </div>

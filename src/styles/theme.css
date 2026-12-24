@@ -2,80 +2,71 @@
 
 :root {
   --font-size: 16px;
-  --background: #090909;
-  --foreground: #ffffff;
-  --card: #171717;
-  --card-foreground: #ffffff;
-  --popover: #141414;
-  --popover-foreground: #ffffff;
-  --primary: #FF5B3D;
-  --primary-foreground: #ffffff;
-  --secondary: #141414;
-  --secondary-foreground: #ffffff;
-  --muted: #1a1a1a;
-  --muted-foreground: #9E9E9E;
-  --accent: #171717;
-  --accent-foreground: #ffffff;
-  --destructive: #FF5B3D;
-  --destructive-foreground: #ffffff;
-  --border: rgba(255, 255, 255, 0.08);
+  --background: #F7F4EE;
+  --foreground: #1A1917;
+  --card: #FAF8F3;
+  --card-foreground: #1A1917;
+  --popover: #FBF9F5;
+  --popover-foreground: #1A1917;
+  --primary: #B88E3D;
+  --primary-foreground: #FFFFFF;
+  --secondary: #EFEBE2;
+  --secondary-foreground: #1A1917;
+  --muted: #ECE7DC;
+  --muted-foreground: #5E5950;
+  --accent: #F4EFE5;
+  --accent-foreground: #1A1917;
+  --destructive: #B88E3D;
+  --destructive-foreground: #FFFFFF;
+  --border: rgba(184, 142, 61, 0.24);
   --input: transparent;
-  --input-background: #171717;
-  --switch-background: #2a2a2a;
+  --input-background: #F5F1E8;
+  --switch-background: #D8D1C4;
   --font-weight-medium: 500;
   --font-weight-normal: 400;
-  --ring: rgba(255, 91, 61, 0.4);
-  --chart-1: #FF5B3D;
-  --chart-2: #ffffff;
-  --chart-3: #9E9E9E;
-  --chart-4: #2a2a2a;
-  --chart-5: #171717;
+  --ring: rgba(184, 142, 61, 0.42);
+  --chart-1: #B88E3D;
+  --chart-2: #1A1917;
+  --chart-3: #5E5950;
+  --chart-4: #DCD6CA;
+  --chart-5: #FAF8F3;
   --radius: 0.75rem;
-  --sidebar: #0d0d0d;
-  --sidebar-foreground: #ffffff;
-  --sidebar-primary: #FF5B3D;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #1a1a1a;
-  --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: rgba(255, 255, 255, 0.06);
-  --sidebar-ring: rgba(255, 91, 61, 0.4);
+  --sidebar: #F4F0E7;
+  --sidebar-foreground: #1A1917;
+  --sidebar-primary: #B88E3D;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #ECE6DA;
+  --sidebar-accent-foreground: #1A1917;
+  --sidebar-border: rgba(184, 142, 61, 0.22);
+  --sidebar-ring: rgba(184, 142, 61, 0.42);
+
+  /* Luxury Kintsugi Gold Palette */
+  --gold-highlight: #FFF6D6;
+  --gold-light: #EAD08E;
+  --gold-mid: #C29945;
+  --gold-deep: #8A6723;
+  --gold-shadow: #573F11;
 }
 
 .dark {
-  --background: #090909;
-  --foreground: #ffffff;
-  --card: #171717;
-  --card-foreground: #ffffff;
-  --popover: #141414;
-  --popover-foreground: #ffffff;
-  --primary: #FF5B3D;
-  --primary-foreground: #ffffff;
-  --secondary: #141414;
-  --secondary-foreground: #ffffff;
-  --muted: #1a1a1a;
-  --muted-foreground: #9E9E9E;
-  --accent: #171717;
-  --accent-foreground: #ffffff;
-  --destructive: #FF5B3D;
-  --destructive-foreground: #ffffff;
-  --border: rgba(255, 255, 255, 0.08);
-  --input: #171717;
-  --ring: rgba(255, 91, 61, 0.4);
-  --font-weight-medium: 500;
-  --font-weight-normal: 400;
-  --chart-1: #FF5B3D;
-  --chart-2: #ffffff;
-  --chart-3: #9E9E9E;
-  --chart-4: #2a2a2a;
-  --chart-5: #171717;
-  --sidebar: #0d0d0d;
-  --sidebar-foreground: #ffffff;
-  --sidebar-primary: #FF5B3D;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #1a1a1a;
-  --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: rgba(255, 255, 255, 0.06);
-  --sidebar-ring: rgba(255, 91, 61, 0.4);
+  --background: #F7F4EE;
+  --foreground: #1A1917;
+  --card: #FAF8F3;
+  --card-foreground: #1A1917;
+  --popover: #FBF9F5;
+  --popover-foreground: #1A1917;
+  --primary: #B88E3D;
+  --primary-foreground: #FFFFFF;
+  --secondary: #EFEBE2;
+  --secondary-foreground: #1A1917;
+  --muted: #ECE7DC;
+  --muted-foreground: #5E5950;
+  --accent: #F4EFE5;
+  --accent-foreground: #1A1917;
+  --destructive: #B88E3D;
+  --border: rgba(184, 142, 61, 0.24);
+  --input: #F5F1E8;
+  --ring: rgba(184, 142, 61, 0.42);
 }
 
 @theme inline {
@@ -124,7 +115,7 @@
     opacity: 1;
   }
   50% {
-    opacity: 0.35;
+    opacity: 0.4;
   }
 }
 
@@ -138,6 +129,142 @@
   }
 }
 
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   REALISTIC WHITE MARBLE SURFACES & ARCHITECTURAL DEPTH
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+.marble-hero {
+  background-color: #F7F5F0;
+  background-image:
+    radial-gradient(ellipse 85% 65% at 22% 28%, rgba(255, 255, 255, 0.52) 0%, transparent 65%),
+    linear-gradient(180deg, rgba(255, 254, 251, 0.35) 0%, rgba(242, 238, 229, 0.25) 100%),
+    url('/textures/marble-carrara-hero.webp');
+  background-repeat: no-repeat, no-repeat, repeat;
+  background-size: 100% 100%, 100% 100%, clamp(960px, 100vw, 1920px) auto;
+  background-position: center, center, center top;
+}
+
+.marble-ivory {
+  background-color: #F6F3EC;
+  background-image:
+    linear-gradient(180deg, rgba(255, 253, 249, 0.32) 0%, rgba(240, 235, 225, 0.28) 100%),
+    url('/textures/marble-ivory-soft.webp');
+  background-repeat: no-repeat, repeat;
+  background-size: 100% 100%, clamp(880px, 95vw, 1600px) auto;
+  background-position: center, center top;
+}
+
+.marble-gallery {
+  background-color: #F9F7F2;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(247, 244, 237, 0.22) 100%),
+    url('/textures/marble-gallery-subtle.webp');
+  background-repeat: no-repeat, repeat;
+  background-size: 100% 100%, clamp(880px, 92vw, 1600px) auto;
+  background-position: center, center center;
+}
+
+.marble-experience {
+  background-color: #F4F0E7;
+  background-image:
+    radial-gradient(ellipse 70% 50% at 85% 20%, rgba(212, 175, 96, 0.06) 0%, transparent 65%),
+    linear-gradient(180deg, rgba(255, 253, 249, 0.28) 0%, rgba(238, 232, 221, 0.32) 100%),
+    url('/textures/marble-ivory-soft.webp');
+  background-repeat: no-repeat, no-repeat, repeat;
+  background-size: 100% 100%, 100% 100%, clamp(880px, 92vw, 1600px) auto;
+  background-position: center, center, right center;
+}
+
+.marble-contact {
+  background-color: #F7F4EC;
+  background-image:
+    radial-gradient(ellipse 65% 55% at 75% 45%, rgba(212, 175, 96, 0.07) 0%, transparent 65%),
+    linear-gradient(180deg, rgba(255, 254, 250, 0.3) 0%, rgba(242, 237, 226, 0.28) 100%),
+    url('/textures/marble-carrara-hero.webp');
+  background-repeat: no-repeat, no-repeat, repeat;
+  background-size: 100% 100%, 100% 100%, clamp(960px, 100vw, 1920px) auto;
+  background-position: center, center, center bottom;
+}
+
+.marble-panel {
+  background-color: #FCFBF8;
+  background-image:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0%, rgba(248, 244, 236, 0.56) 100%),
+    url('/textures/marble-panel-veined.webp');
+  background-repeat: no-repeat, repeat;
+  background-size: 100% 100%, 720px auto;
+  background-position: center, center;
+  box-shadow:
+    0 1px 2px rgba(34, 26, 12, 0.04),
+    0 14px 36px -14px rgba(42, 33, 18, 0.11),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.marble-card-elevated {
+  background-color: #FCFAF6;
+  background-image:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.84) 0%, rgba(247, 243, 234, 0.72) 100%),
+    url('/textures/marble-gallery-subtle.webp');
+  background-repeat: no-repeat, repeat;
+  background-size: 100% 100%, 640px auto;
+  box-shadow:
+    0 1px 3px rgba(34, 26, 12, 0.05),
+    0 16px 38px -16px rgba(42, 33, 18, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   3D METALLIC CHAMPAGNE GOLD TYPOGRAPHY & CHROMATIC TRACKER
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+.gold-heading-accent {
+  background-image: linear-gradient(
+    138deg,
+    #7B5B1E 0%,
+    #B68D3B 20%,
+    #E6CB86 42%,
+    #FFF4CE 50%,
+    #CEAA58 60%,
+    #8C6722 82%,
+    #CFA856 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(78, 56, 14, 0.28)) drop-shadow(0 6px 14px rgba(45, 33, 12, 0.12));
+}
+
+.gold-metallic-btn {
+  background-image: linear-gradient(
+    135deg,
+    #9C762B 0%,
+    #C79E49 32%,
+    #E7CD89 52%,
+    #C19742 74%,
+    #946E24 100%
+  );
+  box-shadow:
+    0 8px 24px -6px rgba(138, 103, 35, 0.38),
+    0 2px 6px rgba(45, 33, 12, 0.12),
+    inset 0 1px 0 rgba(255, 248, 224, 0.65);
+}
+
+.gold-metallic-btn:hover {
+  background-image: linear-gradient(
+    135deg,
+    #A67F30 0%,
+    #D1A954 32%,
+    #F1DAA0 52%,
+    #CBA24D 74%,
+    #9E762A 100%
+  );
+  box-shadow:
+    0 12px 30px -6px rgba(138, 103, 35, 0.45),
+    0 3px 10px rgba(45, 33, 12, 0.14),
+    inset 0 1px 0 rgba(255, 250, 232, 0.8);
+}
+
 .chromatic-text {
   position: relative;
   display: inline-block;
@@ -148,18 +275,98 @@
   --ca-bx: 0px;
   --ca-by: 0px;
   --ca-alpha: 0;
+  --gold-lx: 50%;
+  --gold-ly: 50%;
 }
 
 .chromatic-text__base {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   display: block;
 }
 
-.chromatic-channels {
+/* Solid 3D champagne gold face for SUSHANTH */
+.chromatic-text[data-variant="solid"] .chromatic-text__base {
+  background-image: linear-gradient(
+    136deg,
+    #6B4C16 0%,
+    #AF8636 14%,
+    #DFC176 28%,
+    #FFF6D6 37%,
+    #D3AE5B 46%,
+    #886420 62%,
+    #C59D49 78%,
+    #F2E0A6 89%,
+    #77571B 100%
+  );
+  background-size: 165% 165%;
+  background-position: var(--gold-lx, 50%) var(--gold-ly, 50%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 0.6px rgba(255, 247, 218, 0.42);
+}
+
+/* Stepped 3D bevel extrusion + studio cast shadow on Carrara marble */
+.gold-3d-extrude {
   position: absolute;
   inset: 0;
   z-index: 1;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.chromatic-text[data-variant="solid"] .gold-3d-extrude {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 0px transparent;
+  text-shadow:
+    0.6px 0.8px 0 #A27D34,
+    1.2px 1.6px 0 #8E6A26,
+    1.8px 2.4px 0 #79581C,
+    2.4px 3.2px 0 #644714,
+    3.0px 4.0px 0 #4F360D,
+    4px 7px 12px rgba(42, 31, 12, 0.2),
+    8px 16px 28px rgba(42, 31, 12, 0.11);
+}
+
+/* Architectural sculpted champagne-gold outline for SAPARE */
+.chromatic-text[data-variant="outline"] .chromatic-text__base {
+  color: rgba(196, 158, 78, 0.08);
+  -webkit-text-fill-color: rgba(196, 158, 78, 0.08);
+  -webkit-text-stroke: 2.2px #B58D3A;
+}
+
+.chromatic-text[data-variant="outline"] .gold-3d-extrude {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 2.2px rgba(108, 79, 24, 0.46);
+  transform: translate3d(1.6px, 2px, 0);
+  filter: drop-shadow(3px 6px 10px rgba(42, 31, 12, 0.14));
+}
+
+.gold-3d-rim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.1px rgba(255, 247, 218, 0.85);
+  transform: translate3d(-0.6px, -0.6px, 0);
+}
+
+/* Adapted subtle optical chromatic prism edges for light Carrara marble */
+.chromatic-channels {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
   pointer-events: none;
   user-select: none;
   -webkit-user-select: none;
@@ -174,46 +381,49 @@
   pointer-events: none;
   user-select: none;
   -webkit-user-select: none;
-  mix-blend-mode: screen;
+  mix-blend-mode: multiply;
   will-change: transform, opacity;
 }
 
 .chromatic-channels::before {
   content: attr(data-text);
-  color: #FF003C;
-  opacity: calc(var(--ca-alpha, 0) * 0.85);
+  color: #C24338;
+  opacity: calc(var(--ca-alpha, 0) * 0.28);
   transform: translate3d(var(--ca-rx, 0px), var(--ca-ry, 0px), 0);
 }
 
 .chromatic-channel-g {
-  color: #00FF9C;
-  opacity: calc(var(--ca-alpha, 0) * 0.72);
+  color: #1F9475;
+  opacity: calc(var(--ca-alpha, 0) * 0.22);
   transform: translate3d(var(--ca-gx, 0px), var(--ca-gy, 0px), 0);
 }
 
 .chromatic-channels::after {
   content: attr(data-text);
-  color: #168BFF;
-  opacity: calc(var(--ca-alpha, 0) * 0.85);
+  color: #2766C2;
+  opacity: calc(var(--ca-alpha, 0) * 0.28);
   transform: translate3d(var(--ca-bx, 0px), var(--ca-by, 0px), 0);
 }
 
 .chromatic-text[data-variant="outline"] .chromatic-channels::before {
   color: transparent;
-  -webkit-text-stroke: 2px #FF003C;
-  opacity: calc(var(--ca-alpha, 0) * 0.52);
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 2px #C24338;
+  opacity: calc(var(--ca-alpha, 0) * 0.28);
 }
 
 .chromatic-text[data-variant="outline"] .chromatic-channel-g {
   color: transparent;
-  -webkit-text-stroke: 2px #00FF9C;
-  opacity: calc(var(--ca-alpha, 0) * 0.42);
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 2px #1F9475;
+  opacity: calc(var(--ca-alpha, 0) * 0.22);
 }
 
 .chromatic-text[data-variant="outline"] .chromatic-channels::after {
   color: transparent;
-  -webkit-text-stroke: 2px #168BFF;
-  opacity: calc(var(--ca-alpha, 0) * 0.52);
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 2px #2766C2;
+  opacity: calc(var(--ca-alpha, 0) * 0.28);
 }
 
 @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
