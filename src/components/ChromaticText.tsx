@@ -4,6 +4,7 @@ import { useReducedMotion } from "motion/react";
 interface ChromaticTextProps {
   text: string;
   variant?: "solid" | "outline";
+  heroLine?: "1" | "2";
 }
 
 interface PointerState {
@@ -24,6 +25,7 @@ const SETTLE_THRESHOLD = 0.001;
 export const ChromaticText: React.FC<ChromaticTextProps> = ({
   text,
   variant = "solid",
+  heroLine,
 }) => {
   const prefersReducedMotion = useReducedMotion();
   const containerRef = useRef<HTMLSpanElement>(null);
@@ -198,6 +200,7 @@ export const ChromaticText: React.FC<ChromaticTextProps> = ({
       ref={containerRef}
       data-kintsugi-occlude
       data-kintsugi-radius="4"
+      data-hero-line={heroLine}
       className="chromatic-text"
       data-variant={variant}
       onPointerEnter={(e) => updatePointerTarget(e, true)}

@@ -456,6 +456,38 @@
   }
 }
 
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   CINEMATIC KINTSUGI PRELOADER 3D GOLD SCULPTURE
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+.preloader-gold-sculpture {
+  position: relative;
+  display: inline-block;
+  background-image: linear-gradient(
+    136deg,
+    #6B4C16 0%,
+    #AF8636 16%,
+    #E6CB84 31%,
+    #FFF7DC 40%,
+    #D6B25E 49%,
+    #8C6621 66%,
+    #CA9F48 82%,
+    #F3E1AA 91%,
+    #7B5A1D 100%
+  );
+  background-size: 185% 185%;
+  background-position: var(--sheen-pos, 30%) 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 0.6px rgba(255, 247, 218, 0.42);
+  filter: drop-shadow(0.5px 0.7px 0 #A47E32)
+          drop-shadow(1.1px 1.4px 0 #8A6621)
+          drop-shadow(1.7px 2.1px 0 #6D4E15)
+          drop-shadow(3px 6px 10px rgba(48, 35, 12, 0.20));
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

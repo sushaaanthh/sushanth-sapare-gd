@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence, useInView } from "motion/react";
 import {
   ArrowUpRight, Menu, X, Mail,
@@ -13,6 +13,7 @@ import { ScrollProgress } from "../components/ScrollProgress";
 import { ChromaticText } from "../components/ChromaticText";
 import { Magnetic } from "../components/Magnetic";
 import { KintsugiSeam } from "../components/KintsugiSeam";
+import { KintsugiPreloader } from "../components/KintsugiPreloader";
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 // DATA & CONSTANTS
@@ -488,7 +489,7 @@ function Nav() {
 // 1. HERO SECTION
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-function Hero() {
+function Hero({ hideHeading = false }: { hideHeading?: boolean }) {
   const { x, y } = useMousePosition();
   const [specialty, setSpecialty] = useState(0);
   const [vp, setVp] = useState({ w: 1440, h: 900 });
@@ -559,24 +560,24 @@ function Hero() {
 
         <div className="overflow-hidden pt-5 -mt-5 pb-4 px-3 -mx-3">
           <motion.h1
-            className="font-black leading-[0.86] tracking-tighter text-[clamp(4.4rem,21vw,6.8rem)] md:text-[clamp(3.3rem,12.35vw,12.35rem)]"
+            className={`font-black leading-[0.86] tracking-tighter text-[clamp(4.4rem,21vw,6.8rem)] md:text-[clamp(3.3rem,12.35vw,12.35rem)] ${hideHeading ? "opacity-0" : "opacity-100"}`}
             style={{ fontFamily: DISPLAY_FONT }}
-            initial={{ y: "105%" }}
+            initial={{ y: 0 }}
             animate={{ y: 0 }}
             transition={{ delay: 0.05, duration: 1, ease: [0.16, 1, 0.3, 1] }}
           >
-            <ChromaticText text="SUSHANTH" variant="solid" />
+            <ChromaticText text="SUSHANTH" variant="solid" heroLine="1" />
           </motion.h1>
         </div>
         <div className="overflow-hidden pt-5 -mt-5 pb-4 px-3 -mx-3 mb-4 sm:mb-8 lg:mb-12">
           <motion.h1
-            className="font-black leading-[0.86] tracking-tighter text-[clamp(4.4rem,21vw,6.8rem)] md:text-[clamp(3.3rem,12.35vw,12.35rem)]"
+            className={`font-black leading-[0.86] tracking-tighter text-[clamp(4.4rem,21vw,6.8rem)] md:text-[clamp(3.3rem,12.35vw,12.35rem)] ${hideHeading ? "opacity-0" : "opacity-100"}`}
             style={{ fontFamily: DISPLAY_FONT }}
-            initial={{ y: "105%" }}
+            initial={{ y: 0 }}
             animate={{ y: 0 }}
             transition={{ delay: 0.15, duration: 1, ease: [0.16, 1, 0.3, 1] }}
           >
-            <ChromaticText text="SAPARE" variant="outline" />
+            <ChromaticText text="SAPARE" variant="outline" heroLine="2" />
           </motion.h1>
         </div>
 
@@ -722,10 +723,8 @@ function About() {
                 src="/about/about-section-photo.webp"
                 alt="Sushanth Sapare"
                 loading="lazy"
-                className="w-full h-full object-cover"
-                style={{ filter: "grayscale(0.75) contrast(1.06)" }}
+                className="w-full h-full object-cover opacity-100"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#1A1917]/35 via-transparent to-transparent" />
               <div className="absolute top-5 left-5 w-10 h-10 border-t-[2.5px] border-l-[2.5px] border-[#DFC078]" />
               <div className="absolute bottom-5 right-5 w-10 h-10 border-b-[2.5px] border-r-[2.5px] border-[#DFC078]" />
             </div>
@@ -1611,13 +1610,19 @@ function Footer() {
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 export default function App() {
+  const [introDone, setIntroDone] = useState(false);
+  const handleIntroComplete = useCallback(() => {
+    setIntroDone(true);
+  }, []);
+
   return (
     <div className="marble-hero text-[#1A1917] min-h-screen overflow-x-hidden" style={{ fontFamily: "'Manrope', sans-serif" }}>
+      {!introDone && <KintsugiPreloader onComplete={handleIntroComplete} />}
       <CustomCursor />
       <ScrollProgress />
       <GrainOverlay />
       <Nav />
-      <Hero />
+      <Hero hideHeading={!introDone} />
       <KintsugiSeam variant="divider" className="-my-4 z-[1]" />
       <About />
       <KintsugiSeam variant="divider" className="-my-4 z-[1]" />
