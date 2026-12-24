@@ -812,18 +812,30 @@ function About() {
             </div>
 
             <motion.div
-              className="absolute -bottom-4 lg:-right-8 right-0 marble-panel border border-[#B88E3D]/35 rounded-2xl px-6 py-5"
+              className="absolute -bottom-4 lg:-right-8 right-0 gold-metallic-btn border rounded-2xl px-6 py-5 transition-all duration-300 select-none"
               initial={{ opacity: 0, scale: 0.85 }}
-              animate={isInView ? { opacity: 1, scale: 1 } : {}}
-              transition={{ delay: 0.5, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+              animate={
+                isInView
+                  ? {
+                      opacity: 1,
+                      scale: 1,
+                      transition: { delay: 0.5, duration: 0.6, ease: [0.16, 1, 0.3, 1] },
+                    }
+                  : {}
+              }
+              whileHover={{
+                scale: 1.02,
+                y: -2,
+                transition: { duration: 0.25, ease: [0.16, 1, 0.3, 1] },
+              }}
             >
               <div
-                className="text-4xl font-black leading-none"
+                className="text-4xl font-black text-[#1A1917] leading-none"
                 style={{ fontFamily: DISPLAY_FONT }}
               >
-                <AnimatedCounter value={3} suffix="+" gold3dTier="display" />
+                <AnimatedCounter value={3} suffix="+" />
               </div>
-              <div className="text-xs text-[#5E5950] font-medium mt-1 whitespace-nowrap">Years of Excellence</div>
+              <div className="text-xs text-[#1A1917] font-semibold mt-1 whitespace-nowrap">Years of Excellence</div>
             </motion.div>
           </motion.div>
 
