@@ -14,6 +14,7 @@ import { ChromaticText } from "../components/ChromaticText";
 import { Magnetic } from "../components/Magnetic";
 import { KintsugiSeam } from "../components/KintsugiSeam";
 import { KintsugiPreloader } from "../components/KintsugiPreloader";
+import { Gold3DText } from "../components/Gold3DText";
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 // DATA & CONSTANTS
@@ -541,7 +542,9 @@ function Nav() {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: i * 0.05 }}
                   >
-                    <span className={activeId === item.id ? "text-[#9A7428]" : "text-[#1A1917]"}>{item.label}</span>
+                    <span className={activeId === item.id ? "inline-block" : "text-[#1A1917]"}>
+                      {activeId === item.id ? <Gold3DText tier="subheading">{item.label}</Gold3DText> : item.label}
+                    </span>
                     {activeId === item.id && <span className="w-2.5 h-2.5 rounded-full bg-[#B88E3D]" />}
                   </motion.a>
                 ))}
@@ -815,10 +818,10 @@ function About() {
               transition={{ delay: 0.5, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             >
               <div
-                className="text-4xl font-black gold-heading-accent leading-none"
+                className="text-4xl font-black leading-none"
                 style={{ fontFamily: DISPLAY_FONT }}
               >
-                <AnimatedCounter value={3} suffix="+" />
+                <AnimatedCounter value={3} suffix="+" gold3dTier="display" />
               </div>
               <div className="text-xs text-[#5E5950] font-medium mt-1 whitespace-nowrap">Years of Excellence</div>
             </motion.div>
@@ -838,7 +841,7 @@ function About() {
               }}
             >
               CRAFTING<br />
-              <span className="gold-heading-accent">CINEMA</span><br />
+              <Gold3DText tier="display">CINEMA</Gold3DText><br />
               IN PIXELS
             </h2>
 
@@ -918,8 +921,8 @@ const PublicityCampaignCard: React.FC<{
         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
 
         <div className="absolute bottom-0 left-0 right-0 p-6 flex flex-col justify-end">
-          <span className="text-xs font-bold text-[#EAD08E] tracking-widest uppercase mb-1.5">
-            {campaign.year}
+          <span className="text-xs font-bold tracking-widest uppercase mb-1.5">
+            <Gold3DText tier="label-light">{campaign.year}</Gold3DText>
           </span>
           <h3
             className="font-black text-white leading-tight mb-2"
@@ -970,7 +973,7 @@ function PublicityCampaigns() {
               style={{ fontFamily: DISPLAY_FONT, fontSize: "clamp(2.8rem, 6vw, 5.5rem)" }}
             >
               FILM PUBLICITY<br />
-              <span className="gold-heading-accent">ARCHIVE</span>
+              <Gold3DText tier="display">ARCHIVE</Gold3DText>
             </h2>
           </div>
           <p data-kintsugi-occlude className="text-[#4A4742] text-lg leading-relaxed max-w-md lg:self-end">
@@ -1076,7 +1079,7 @@ function SocialMediaCampaigns() {
               style={{ fontFamily: DISPLAY_FONT, fontSize: "clamp(2.8rem, 6vw, 5.5rem)" }}
             >
               SOCIAL MEDIA<br />
-              <span className="gold-heading-accent">CAMPAIGNS</span>
+              <Gold3DText tier="display">CAMPAIGNS</Gold3DText>
             </h2>
           </div>
           <p data-kintsugi-occlude className="text-[#4A4742] text-lg leading-relaxed max-w-md lg:self-end">
@@ -1105,8 +1108,8 @@ function SocialMediaCampaigns() {
                     <h3 className="text-2xl font-bold text-[#1A1917] leading-snug tracking-wide mb-1.5">
                       {brandItem.brand}
                     </h3>
-                    <span className="text-xs font-semibold uppercase tracking-widest text-[#9A7428]">
-                      {brandItem.type}
+                    <span className="text-xs font-semibold uppercase tracking-widest">
+                      <Gold3DText tier="label">{brandItem.type}</Gold3DText>
                     </span>
                   </div>
                 </div>
@@ -1265,7 +1268,7 @@ function FanArts() {
               style={{ fontFamily: DISPLAY_FONT, fontSize: "clamp(2.8rem, 6vw, 5.5rem)" }}
             >
               FAN<br />
-              <span className="gold-heading-accent">ARTS</span>
+              <Gold3DText tier="display">ARTS</Gold3DText>
             </h2>
           </div>
           <p data-kintsugi-occlude className="text-[#4A4742] text-lg leading-relaxed max-w-md lg:self-end">
@@ -1375,7 +1378,7 @@ function Skills() {
               style={{ fontFamily: DISPLAY_FONT, fontSize: "clamp(2.8rem, 6vw, 5.5rem)" }}
             >
               EXPERTISE &<br />
-              <span className="gold-heading-accent">CRAFT</span>
+              <Gold3DText tier="display">CRAFT</Gold3DText>
             </h2>
             <p data-kintsugi-occlude className="text-[#4A4742] text-lg leading-relaxed max-w-md">
               Specialized tools and creative methodologies honed across industry-leading Adobe design software, interactive UI/UX environments, and visual storytelling disciplines.
@@ -1406,10 +1409,10 @@ function Skills() {
 
                 {/* Large category title */}
                 <h3
-                  className="font-black gold-heading-accent leading-tight mb-2 tracking-wide relative z-10"
+                  className="font-black leading-tight mb-2 tracking-wide relative z-10"
                   style={{ fontFamily: DISPLAY_FONT, fontSize: "clamp(1.75rem, 3vw, 2.3rem)" }}
                 >
-                  {group.category}
+                  <Gold3DText tier="subheading">{group.category}</Gold3DText>
                 </h3>
 
                 {/* Short one-line description */}
@@ -1483,7 +1486,7 @@ function Experience() {
             style={{ fontFamily: DISPLAY_FONT, fontSize: "clamp(2.8rem, 6vw, 5.5rem)" }}
           >
             CAREER<br />
-            <span className="gold-heading-accent">TIMELINE</span>
+            <Gold3DText tier="display">TIMELINE</Gold3DText>
           </h2>
 
           <div ref={timelineRef} className="relative space-y-0">
@@ -1526,8 +1529,8 @@ function Experience() {
                 </div>
 
                 <div data-kintsugi-occlude className="pb-16">
-                  <div className="text-xs text-[#9A7428] font-bold tracking-[0.18em] uppercase mb-2">
-                    {item.period}
+                  <div className="text-xs font-bold tracking-[0.18em] uppercase mb-2">
+                    <Gold3DText tier="label">{item.period}</Gold3DText>
                   </div>
                   <h3
                     className="font-black text-[#1A1917] mb-1"
@@ -1601,7 +1604,7 @@ function Contact() {
             >
               LET'S CREATE<br />
               SOMETHING<br />
-              <span className="gold-heading-accent">MEMORABLE.</span>
+              <Gold3DText tier="display">MEMORABLE.</Gold3DText>
             </h2>
             <p data-kintsugi-occlude className="text-[#4A4742] text-lg leading-relaxed">
               Open to theatrical film publicity campaigns, movie poster design, brand identity systems, UI/UX design, motion graphics, and creative collaborations. Let's make every frame extraordinary.
@@ -1620,8 +1623,8 @@ function Contact() {
               className="absolute -top-4 -right-4 w-36 opacity-45"
             />
             <div className="mb-6 sm:mb-10 relative z-10">
-              <span className="text-xs font-mono font-bold tracking-[0.2em] uppercase text-[#9A7428] block mb-2">
-                GET IN TOUCH
+              <span className="text-xs font-mono font-bold tracking-[0.2em] uppercase block mb-2">
+                <Gold3DText tier="label">GET IN TOUCH</Gold3DText>
               </span>
               <p className="text-sm sm:text-base text-[#5E5950] leading-relaxed">
                 Feel free to reach out through any of the platforms below.

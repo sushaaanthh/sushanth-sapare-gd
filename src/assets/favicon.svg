@@ -1,8 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="kintsugiGoldStroke" x1="10%" y1="10%" x2="90%" y2="90%">
+      <stop offset="0%" stop-color="#84601E" />
+      <stop offset="32%" stop-color="#C9A24B" />
+      <stop offset="52%" stop-color="#F2DF9F" />
+      <stop offset="75%" stop-color="#B88E3D" />
+      <stop offset="100%" stop-color="#6B4C16" />
+    </linearGradient>
+  </defs>
   <!-- First geometric S -->
-  <path d="M 200,180 C 200,105 60,105 60,190 C 60,275 200,245 200,330 C 200,415 60,415 60,340" stroke="#FFFFFF" stroke-width="72" stroke-linecap="round" fill="none" />
+  <path d="M 200,180 C 200,105 60,105 60,190 C 60,275 200,245 200,330 C 200,415 60,415 60,340" stroke="url(#kintsugiGoldStroke)" stroke-width="72" stroke-linecap="round" fill="none" />
   <!-- Second geometric S -->
-  <path d="M 370,180 C 370,105 230,105 230,190 C 230,275 370,245 370,330 C 370,415 230,415 230,340" stroke="#FFFFFF" stroke-width="72" stroke-linecap="round" fill="none" />
-  <!-- Reddish-Orange Accent Period -->
-  <circle cx="455" cy="375" r="42" fill="#FF5B3D" />
+  <path d="M 370,180 C 370,105 230,105 230,190 C 230,275 370,245 370,330 C 370,415 230,415 230,340" stroke="url(#kintsugiGoldStroke)" stroke-width="72" stroke-linecap="round" fill="none" />
+  <!-- Champagne Gold Accent Period -->
+  <circle cx="455" cy="375" r="42" fill="#B88E3D" />
 </svg>

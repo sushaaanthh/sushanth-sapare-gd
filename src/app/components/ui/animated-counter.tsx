@@ -1,7 +1,16 @@
 import React, { useRef, useState, useEffect } from "react";
 import { useInView } from "motion/react";
+import { Gold3DText, type Gold3DTier } from "../../../components/Gold3DText";
 
-export function AnimatedCounter({ value, suffix = "" }: { value: number; suffix?: string }) {
+export function AnimatedCounter({
+  value,
+  suffix = "",
+  gold3dTier,
+}: {
+  value: number;
+  suffix?: string;
+  gold3dTier?: Gold3DTier;
+}) {
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true });
   const [count, setCount] = useState(0);
@@ -24,5 +33,11 @@ export function AnimatedCounter({ value, suffix = "" }: { value: number; suffix?
     return () => cancelAnimationFrame(raf);
   }, [isInView, value]);
 
-  return <span ref={ref} className="tabular-nums">{count}{suffix}</span>;
+  const content = `${count}${suffix}`;
+
+  return (
+    <span ref={ref} className="tabular-nums">
+      {gold3dTier ? <Gold3DText tier={gold3dTier}>{content}</Gold3DText> : content}
+    </span>
+  );
 }

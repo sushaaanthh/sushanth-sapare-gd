@@ -235,6 +235,144 @@
   filter: drop-shadow(0 1px 0 rgba(78, 56, 14, 0.28)) drop-shadow(0 6px 14px rgba(45, 33, 12, 0.12));
 }
 
+/* Dimensional 3D metallic champagne-gold typography (non-Hero sections) */
+.gold-3d {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: baseline;
+}
+
+.gold-3d__face {
+  position: relative;
+  z-index: 2;
+  display: block;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-3d__extrude {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 0px transparent;
+}
+
+/* Display headings: CINEMA, ARCHIVE, CAMPAIGNS, ARTS, CRAFT, TIMELINE, MEMORABLE., 3+ */
+.gold-3d[data-tier="display"] .gold-3d__face {
+  background-image: linear-gradient(
+    136deg,
+    #6B4C16 0%,
+    #AF8636 14%,
+    #DFC176 28%,
+    #FFF6D6 37%,
+    #D3AE5B 46%,
+    #886420 62%,
+    #C59D49 78%,
+    #F2E0A6 89%,
+    #77571B 100%
+  );
+  -webkit-text-stroke: 0.55px rgba(255, 247, 218, 0.45);
+}
+
+.gold-3d[data-tier="display"] .gold-3d__extrude {
+  text-shadow:
+    0.5px 0.6px 0 #BA9240,
+    1.0px 1.2px 0 #A57E30,
+    1.5px 1.8px 0 #8F6A23,
+    2.0px 2.4px 0 #79581A,
+    2.5px 3.0px 0 #644712,
+    3.0px 3.6px 0 #51380C,
+    3.6px 5.2px 6px rgba(52, 38, 13, 0.18),
+    5.0px 8.0px 12px rgba(52, 38, 13, 0.08);
+}
+
+@media (max-width: 639px) {
+  .gold-3d[data-tier="display"] .gold-3d__face {
+    -webkit-text-stroke: 0.4px rgba(255, 247, 218, 0.42);
+  }
+
+  .gold-3d[data-tier="display"] .gold-3d__extrude {
+    text-shadow:
+      0.45px 0.55px 0 #BA9240,
+      0.9px 1.1px 0 #9E782C,
+      1.35px 1.65px 0 #82601E,
+      1.8px 2.2px 0 #684A14,
+      2.4px 3.8px 5px rgba(52, 38, 13, 0.17);
+  }
+}
+
+/* Subheadings: Skill category titles & active mobile nav item */
+.gold-3d[data-tier="subheading"] .gold-3d__face {
+  background-image: linear-gradient(
+    136deg,
+    #6E4F18 0%,
+    #B08737 18%,
+    #E1C47B 35%,
+    #FFF6D6 46%,
+    #D1AB57 58%,
+    #8A6520 76%,
+    #C9A14D 92%,
+    #77571B 100%
+  );
+  -webkit-text-stroke: 0.35px rgba(255, 247, 218, 0.4);
+}
+
+.gold-3d[data-tier="subheading"] .gold-3d__extrude {
+  text-shadow:
+    0.4px 0.5px 0 #B58D3B,
+    0.8px 1.0px 0 #997329,
+    1.2px 1.5px 0 #7C5B1C,
+    1.6px 2.0px 0 #604411,
+    2.2px 3.5px 5px rgba(52, 38, 13, 0.16);
+}
+
+/* Restrained metallic depth for small gold labels & metadata on light marble */
+.gold-3d[data-tier="label"] .gold-3d__face {
+  background-image: linear-gradient(
+    135deg,
+    #6F4F18 0%,
+    #A37C2E 24%,
+    #D3AE5A 48%,
+    #977125 74%,
+    #644714 100%
+  );
+}
+
+.gold-3d[data-tier="label"] .gold-3d__extrude {
+  text-shadow:
+    0.35px 0.45px 0 #9E772B,
+    0.7px 0.9px 0 #6E5018,
+    1.1px 1.8px 3px rgba(52, 38, 13, 0.14);
+}
+
+/* Luminous champagne-gold label over dark card overlays (e.g. Publicity campaign year) */
+.gold-3d[data-tier="label-light"] .gold-3d__face {
+  background-image: linear-gradient(
+    135deg,
+    #CFA752 0%,
+    #F1DC9A 32%,
+    #FFF6D6 50%,
+    #DFBC6C 72%,
+    #B9903B 100%
+  );
+}
+
+.gold-3d[data-tier="label-light"] .gold-3d__extrude {
+  text-shadow:
+    0.4px 0.5px 0 #8F6A23,
+    0.85px 1.05px 0 #5C4010,
+    1.4px 2.4px 4px rgba(0, 0, 0, 0.5);
+}
+
 .gold-metallic-btn {
   background-image:
     linear-gradient(

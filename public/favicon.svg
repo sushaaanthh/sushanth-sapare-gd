@@ -1,14 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg"
-     viewBox="0 0 135 135">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 135 135">
+  <defs>
+    <linearGradient id="kintsugiGold" x1="10%" y1="5%" x2="90%" y2="95%">
+      <stop offset="0%" stop-color="#84601E" />
+      <stop offset="28%" stop-color="#C9A24B" />
+      <stop offset="50%" stop-color="#F2DF9F" />
+      <stop offset="72%" stop-color="#B88E3D" />
+      <stop offset="100%" stop-color="#6B4C16" />
+    </linearGradient>
+  </defs>
 
-    <text
-        x="20"
-        y="118"
-        font-family="'Bebas Neue', BebasNeue, Impact, sans-serif"
-        font-size="128"
-        font-weight="400"
-        letter-spacing="-8"
-        fill="#ff5e42ff">
-        SS
-    </text>
+  <text
+    x="20"
+    y="118"
+    font-family="'Bebas Neue', BebasNeue, Impact, sans-serif"
+    font-size="128"
+    font-weight="400"
+    letter-spacing="-8"
+    fill="url(#kintsugiGold)"
+    stroke="#5E4211"
+    stroke-width="2.5"
+    stroke-linejoin="round"
+    paint-order="stroke">
+    SS
+  </text>
 </svg>

@@ -1,4 +1,5 @@
 import React from "react";
+import { Gold3DText } from "../../../components/Gold3DText";
 
 export function SectionLabel({ label }: { label: string }) {
   return (
@@ -8,8 +9,8 @@ export function SectionLabel({ label }: { label: string }) {
         data-kintsugi-occlude
         data-kintsugi-radius="4"
       >
-        <span className="text-[#8E6C2A] text-xs font-bold tracking-[0.22em] uppercase">
-          {label}
+        <span className="text-xs font-bold tracking-[0.22em] uppercase">
+          <Gold3DText tier="label">{label}</Gold3DText>
         </span>
         <div
           className="h-px w-12"
