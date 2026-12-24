@@ -1483,7 +1483,7 @@ function Contact() {
 
           {/* Right Side: Polished Marble & Gold Contact Card */}
           <motion.div
-            className="marble-panel border border-[#B88E3D]/30 rounded-3xl p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden"
+            className="marble-panel border border-[#B88E3D]/30 rounded-3xl p-6 min-[360px]:p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden"
             initial={{ opacity: 0, x: 30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
@@ -1492,7 +1492,7 @@ function Contact() {
               variant="corner"
               className="absolute -top-4 -right-4 w-36 opacity-45"
             />
-            <div className="mb-8 sm:mb-10 relative z-10">
+            <div className="mb-6 sm:mb-10 relative z-10">
               <span className="text-xs font-mono font-bold tracking-[0.2em] uppercase text-[#9A7428] block mb-2">
                 GET IN TOUCH
               </span>
@@ -1501,7 +1501,7 @@ function Contact() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 relative z-10">
+            <div className="grid grid-cols-2 gap-3 sm:gap-5 relative z-10">
               {[
                 {
                   platform: "LinkedIn",
@@ -1528,28 +1528,28 @@ function Contact() {
                   key={platform}
                   strength={9}
                   halo={7}
-                  className="flex w-full"
-                  innerClassName="flex w-full"
+                  className="flex w-full h-full"
+                  innerClassName="flex w-full h-full"
                 >
                   <motion.a
                     href={url}
                     target={url.startsWith("http") ? "_blank" : undefined}
                     rel={url.startsWith("http") ? "noopener noreferrer" : undefined}
-                    className="group w-full p-5 gold-metallic-btn border rounded-2xl flex items-center justify-between transition-all duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#B88E3D]/55"
+                    className="group w-full h-full p-3.5 min-[390px]:p-4 sm:p-5 gold-metallic-btn border rounded-2xl grid grid-cols-[1fr_auto] sm:flex sm:items-center sm:justify-between gap-y-3 sm:gap-3 transition-all duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#B88E3D]/55"
                     whileHover={{ y: -4, scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                     transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
                   >
-                    <div className="flex items-center gap-3.5">
-                      <div className="w-11 h-11 rounded-xl bg-[#FAF8F3]/40 border border-[#6E4F16]/25 group-hover:bg-[#FAF8F3]/65 group-hover:border-[#6E4F16]/45 flex items-center justify-center text-[#1A1917] transition-colors duration-300 shadow-xs">
-                        <Icon className="w-5 h-5" />
+                    <div className="contents sm:flex sm:items-center sm:gap-3.5">
+                      <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#FAF8F3]/40 border border-[#6E4F16]/25 group-hover:bg-[#FAF8F3]/65 group-hover:border-[#6E4F16]/45 flex items-center justify-center text-[#1A1917] transition-colors duration-300 shadow-xs flex-shrink-0">
+                        <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                       </div>
-                      <span className="text-base font-bold text-[#1A1917] tracking-wide">
+                      <span className="col-span-2 sm:col-span-1 order-3 sm:order-none text-[13px] min-[390px]:text-sm sm:text-base font-bold text-[#1A1917] tracking-wide whitespace-nowrap">
                         {platform}
                       </span>
                     </div>
 
-                    <ArrowUpRight className="w-4 h-4 text-[#1A1917]/70 group-hover:text-[#1A1917] transition-colors duration-300" />
+                    <ArrowUpRight className="order-2 sm:order-none self-start sm:self-center w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#1A1917]/70 group-hover:text-[#1A1917] transition-colors duration-300 flex-shrink-0" />
                   </motion.a>
                 </Magnetic>
               ))}
