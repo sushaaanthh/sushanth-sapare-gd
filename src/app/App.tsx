@@ -384,6 +384,8 @@ function Nav() {
 
   return (
     <motion.nav
+      data-kintsugi-occlude
+      data-kintsugi-radius="0"
       className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
       style={{
         background: scrolled ? "rgba(249, 246, 239, 0.90)" : "rgba(250, 248, 243, 0.72)",
@@ -539,6 +541,8 @@ function Hero() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 w-full">
         <motion.div
+          data-kintsugi-occlude
+          data-kintsugi-radius="6"
           className="inline-flex items-center gap-2.5 mb-10 lg:mb-14"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -583,7 +587,9 @@ function Hero() {
         </div>
 
         <motion.div
-          className="flex items-center gap-5 pt-2"
+          data-kintsugi-occlude
+          data-kintsugi-radius="6"
+          className="inline-flex items-center gap-5 pt-2"
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.65, duration: 0.9 }}
@@ -661,7 +667,7 @@ function Hero() {
         </motion.div>
       </div>
 
-      <div className="relative w-full max-w-[340px] sm:max-w-[420px] mx-auto h-[260px] sm:h-[290px] mt-12 mb-4 md:absolute md:inset-0 md:max-w-none md:h-full md:mt-0 md:mb-0 md:pointer-events-none z-10 md:z-0 lg:top-32 lg:bottom-auto">
+      <div className="relative w-full max-w-[340px] sm:max-w-[420px] mx-auto h-[260px] sm:h-[290px] mt-12 mb-4 md:absolute md:inset-0 md:max-w-none md:h-full md:mt-0 md:mb-0 md:pointer-events-none z-10 md:z-[8] lg:top-32 lg:bottom-auto">
         {HERO_COLLAGE.map((card, i) => (
           <motion.div
             key={i}
@@ -752,7 +758,8 @@ function About() {
             transition={{ duration: 0.9, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
           >
             <h2
-              className="font-black leading-[0.88] tracking-tight text-[#1A1917] mb-8"
+              data-kintsugi-occlude
+              className="w-fit font-black leading-[0.88] tracking-tight text-[#1A1917] mb-8"
               style={{
                 fontFamily: DISPLAY_FONT,
                 fontSize: "clamp(2.8rem, 6vw, 5.5rem)",
@@ -763,16 +770,16 @@ function About() {
               IN PIXELS
             </h2>
 
-            <p className="text-[#4A4742] text-lg leading-relaxed mb-5">
+            <p data-kintsugi-occlude className="text-[#4A4742] text-lg leading-relaxed mb-5">
               Creative Graphic Designer with 3+ years of experience specializing in film publicity, entertainment marketing, branding, and social media campaigns.
             </p>
-            <p className="text-[#5E5950] text-lg leading-relaxed mb-9">
+            <p data-kintsugi-occlude className="text-[#5E5950] text-lg leading-relaxed mb-9">
               Worked with production houses, entertainment brands, startups, and educational institutions; creating movie posters, film campaigns, brand identities, and motion graphics that tell stories before a word is read.
             </p>
 
             <div className="grid grid-cols-2 gap-x-8 gap-y-8">
               {STATS.map((stat) => (
-                <div key={stat.label} className="border-l-2 border-[#B88E3D]/35 pl-5">
+                <div key={stat.label} data-kintsugi-occlude className="border-l-2 border-[#B88E3D]/35 pl-5">
                   <div
                     className="font-black text-[#1A1917] leading-none mb-1.5"
                     style={{ fontFamily: DISPLAY_FONT, fontSize: "clamp(2rem, 4vw, 3.5rem)" }}
@@ -868,21 +875,22 @@ function PublicityCampaigns() {
   }, [selected]);
 
   return (
-    <section id="publicity" className="py-28 lg:py-44 marble-gallery">
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
+    <section id="publicity" className="relative py-28 lg:py-44 marble-gallery">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
         <SectionLabel label="02 — PUBLICITY CAMPAIGNS" />
 
         <div className="flex flex-col lg:flex-row items-start justify-between gap-8 mb-14 lg:mb-20">
           <div>
             <h2
-              className="font-black leading-[0.88] tracking-tight text-[#1A1917]"
+              data-kintsugi-occlude
+              className="w-fit font-black leading-[0.88] tracking-tight text-[#1A1917]"
               style={{ fontFamily: DISPLAY_FONT, fontSize: "clamp(2.8rem, 6vw, 5.5rem)" }}
             >
               FILM PUBLICITY<br />
               <span className="gold-heading-accent">ARCHIVE</span>
             </h2>
           </div>
-          <p className="text-[#4A4742] text-lg leading-relaxed max-w-md lg:self-end">
+          <p data-kintsugi-occlude className="text-[#4A4742] text-lg leading-relaxed max-w-md lg:self-end">
             A dedicated showcase of theatrical campaign posters and visual publicity designed for blockbuster feature films.
           </p>
         </div>
@@ -971,20 +979,21 @@ function SocialMediaCampaigns() {
 
   return (
     <section id="campaigns" className="py-28 lg:py-44 marble-gallery relative">
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
         <SectionLabel label="03 — SOCIAL MEDIA CAMPAIGNS" />
 
         <div className="flex flex-col lg:flex-row items-start justify-between gap-8 mb-14 lg:mb-20">
           <div>
             <h2
-              className="font-black leading-[0.88] tracking-tight text-[#1A1917]"
+              data-kintsugi-occlude
+              className="w-fit font-black leading-[0.88] tracking-tight text-[#1A1917]"
               style={{ fontFamily: DISPLAY_FONT, fontSize: "clamp(2.8rem, 6vw, 5.5rem)" }}
             >
               SOCIAL MEDIA<br />
               <span className="gold-heading-accent">CAMPAIGNS</span>
             </h2>
           </div>
-          <p className="text-[#4A4742] text-lg leading-relaxed max-w-md lg:self-end">
+          <p data-kintsugi-occlude className="text-[#4A4742] text-lg leading-relaxed max-w-md lg:self-end">
             A curated showcase of comprehensive social media campaigns and digital strategies designed for leading film production houses, networking apps, and educational institutions.
           </p>
         </div>
@@ -1144,21 +1153,22 @@ function FanArts() {
   }, [selected]);
 
   return (
-    <section id="fan-arts" className="py-28 lg:py-44 marble-gallery">
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
+    <section id="fan-arts" className="relative py-28 lg:py-44 marble-gallery">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
         <SectionLabel label="04 — FAN ARTS" />
 
         <div className="flex flex-col lg:flex-row items-start justify-between gap-8 mb-14 lg:mb-20">
           <div>
             <h2
-              className="font-black leading-[0.88] tracking-tight text-[#1A1917]"
+              data-kintsugi-occlude
+              className="w-fit font-black leading-[0.88] tracking-tight text-[#1A1917]"
               style={{ fontFamily: DISPLAY_FONT, fontSize: "clamp(2.8rem, 6vw, 5.5rem)" }}
             >
               FAN<br />
               <span className="gold-heading-accent">ARTS</span>
             </h2>
           </div>
-          <p className="text-[#4A4742] text-lg leading-relaxed max-w-md lg:self-end">
+          <p data-kintsugi-occlude className="text-[#4A4742] text-lg leading-relaxed max-w-md lg:self-end">
             A curated collection of personal fan art projects, concept posters, and creative explorations inspired by cinema, pop culture, and digital illustration.
           </p>
         </div>
@@ -1257,13 +1267,14 @@ function Skills() {
           <div className="lg:col-span-5 lg:sticky lg:top-36">
             <SectionLabel label="05 — SKILLS" />
             <h2
-              className="font-black leading-[0.88] tracking-tight text-[#1A1917] mb-6"
+              data-kintsugi-occlude
+              className="w-fit font-black leading-[0.88] tracking-tight text-[#1A1917] mb-6"
               style={{ fontFamily: DISPLAY_FONT, fontSize: "clamp(2.8rem, 6vw, 5.5rem)" }}
             >
               EXPERTISE &<br />
               <span className="gold-heading-accent">CRAFT</span>
             </h2>
-            <p className="text-[#4A4742] text-lg leading-relaxed max-w-md">
+            <p data-kintsugi-occlude className="text-[#4A4742] text-lg leading-relaxed max-w-md">
               Specialized tools and creative methodologies honed across industry-leading Adobe design software, interactive UI/UX environments, and visual storytelling disciplines.
             </p>
           </div>
@@ -1352,7 +1363,8 @@ function Experience() {
 
         <div className="grid lg:grid-cols-2 gap-14 lg:gap-24">
           <h2
-            className="font-black leading-[0.88] tracking-tight text-[#1A1917]"
+            data-kintsugi-occlude
+            className="w-fit h-fit font-black leading-[0.88] tracking-tight text-[#1A1917]"
             style={{ fontFamily: DISPLAY_FONT, fontSize: "clamp(2.8rem, 6vw, 5.5rem)" }}
           >
             CAREER<br />
@@ -1368,7 +1380,7 @@ function Experience() {
                 animate={isInView ? { opacity: 1, x: 0 } : {}}
                 transition={{ delay: 0.2 + i * 0.2, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
               >
-                <div className="flex flex-col items-center flex-shrink-0">
+                <div data-kintsugi-occlude className="flex flex-col items-center flex-shrink-0">
                   <motion.div
                     className="w-4 h-4 rounded-full mt-1.5 flex-shrink-0 ring-2 ring-[#FAF8F3]"
                     style={{
@@ -1394,7 +1406,7 @@ function Experience() {
                   )}
                 </div>
 
-                <div className="pb-16">
+                <div data-kintsugi-occlude className="pb-16">
                   <div className="text-xs text-[#9A7428] font-bold tracking-[0.18em] uppercase mb-2">
                     {item.period}
                   </div>
@@ -1464,14 +1476,15 @@ function Contact() {
             transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
           >
             <h2
-              className="font-black leading-[0.88] tracking-tight text-[#1A1917] mb-8"
+              data-kintsugi-occlude
+              className="w-fit font-black leading-[0.88] tracking-tight text-[#1A1917] mb-8"
               style={{ fontFamily: DISPLAY_FONT, fontSize: "clamp(2.4rem, 5vw, 5rem)" }}
             >
               LET'S CREATE<br />
               SOMETHING<br />
               <span className="gold-heading-accent">MEMORABLE.</span>
             </h2>
-            <p className="text-[#4A4742] text-lg leading-relaxed">
+            <p data-kintsugi-occlude className="text-[#4A4742] text-lg leading-relaxed">
               Open to theatrical film campaigns, brand identity overhauls, motion graphics work, and creative collaborations. Let's make every frame extraordinary.
             </p>
           </motion.div>
@@ -1566,11 +1579,13 @@ function Footer() {
   };
 
   return (
-    <footer className="border-t border-[#B88E3D]/25 marble-ivory py-12">
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-6">
+    <footer className="relative border-t border-[#B88E3D]/25 marble-ivory py-12">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-6">
         <Magnetic strength={5} halo={10}>
           <a
             href="#home"
+            data-kintsugi-occlude
+            data-kintsugi-radius="999"
             onClick={(e) => { e.preventDefault(); scrollToTop(); }}
             className="flex items-center"
           >
@@ -1582,7 +1597,7 @@ function Footer() {
           </a>
         </Magnetic>
 
-        <p className="text-[#5E5950] text-sm text-center">
+        <p data-kintsugi-occlude className="text-[#5E5950] text-sm text-center">
           © 2027 | Sushanth Sapare
         </p>
 
@@ -1611,16 +1626,16 @@ export default function App() {
       <GrainOverlay />
       <Nav />
       <Hero />
-      <KintsugiSeam variant="divider" className="-my-4 z-10" />
+      <KintsugiSeam variant="divider" className="-my-4 z-[1]" />
       <About />
-      <KintsugiSeam variant="divider" className="-my-4 z-10" />
+      <KintsugiSeam variant="divider" className="-my-4 z-[1]" />
       <PublicityCampaigns />
       <SocialMediaCampaigns />
       <FanArts />
-      <KintsugiSeam variant="divider" className="-my-4 z-10" />
+      <KintsugiSeam variant="divider" className="-my-4 z-[1]" />
       <Skills />
       <Experience />
-      <KintsugiSeam variant="divider" className="-my-4 z-10" />
+      <KintsugiSeam variant="divider" className="-my-4 z-[1]" />
       <Contact />
       <Footer />
     </div>

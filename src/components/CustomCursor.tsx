@@ -176,6 +176,19 @@ export const CustomCursor: React.FC = () => {
     let lastTickTime = 0;
     let canvasDirty = false;
     let rafId: number | null = null;
+    let cachedOccluders: HTMLElement[] = [];
+    let lastOccluderScan = 0;
+
+    const getOccluders = (): HTMLElement[] => {
+      const now = performance.now();
+      if (now - lastOccluderScan > 400 || cachedOccluders.length === 0) {
+        cachedOccluders = Array.from(
+          document.querySelectorAll<HTMLElement>('[data-kintsugi-occlude]')
+        );
+        lastOccluderScan = now;
+      }
+      return cachedOccluders;
+    };
 
     const startNewStroke = (x: number, y: number, now: number) => {
       strokeCounter += 1;
@@ -681,6 +694,39 @@ export const CustomCursor: React.FC = () => {
       for (let s = 0; s < strokes.length; s++) {
         drawStroke(strokes[s], scrollX, scrollY, now, s === strokes.length - 1);
       }
+
+      // Mask out transparent/hollow foreground UI & typography blocks so the
+      // fracture never leaks through letters, line gaps, or translucent nav.
+      // (Opaque cards, images, and buttons are additionally occluded by CSS z-10.)
+      ctx.save();
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.fillStyle = '#000000';
+      const occluders = getOccluders();
+      for (let i = 0; i < occluders.length; i++) {
+        const el = occluders[i];
+        if (!el.isConnected) continue;
+        const rect = el.getBoundingClientRect();
+        if (
+          rect.width <= 0 ||
+          rect.height <= 0 ||
+          rect.bottom < 0 ||
+          rect.top > viewH ||
+          rect.right < 0 ||
+          rect.left > viewW
+        ) {
+          continue;
+        }
+        const radiusAttr = el.getAttribute('data-kintsugi-radius');
+        const radius = radiusAttr ? Number(radiusAttr) : 6;
+        ctx.beginPath();
+        if (typeof ctx.roundRect === 'function' && radius > 0) {
+          ctx.roundRect(rect.left, rect.top, rect.width, rect.height, radius);
+        } else {
+          ctx.rect(rect.left, rect.top, rect.width, rect.height);
+        }
+        ctx.fill();
+      }
+      ctx.restore();
     };
 
     const ensureLoop = () => {
@@ -825,12 +871,12 @@ export const CustomCursor: React.FC = () => {
 
   return (
     <>
-      {/* 3D Kintsugi Marble Inner-Bevel Excavation Trail Overlay */}
+      {/* 3D Kintsugi Marble Inner-Bevel Excavation Trail Overlay (sits above marble z-0/z-1, below content z-10) */}
       {!prefersReducedMotion && (
         <canvas
           ref={canvasRef}
           aria-hidden="true"
-          className="fixed inset-0 pointer-events-none z-[9997]"
+          className="fixed inset-0 pointer-events-none z-[2]"
         />
       )}
 

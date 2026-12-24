@@ -196,6 +196,8 @@ export const ChromaticText: React.FC<ChromaticTextProps> = ({
   return (
     <span
       ref={containerRef}
+      data-kintsugi-occlude
+      data-kintsugi-radius="4"
       className="chromatic-text"
       data-variant={variant}
       onPointerEnter={(e) => updatePointerTarget(e, true)}
