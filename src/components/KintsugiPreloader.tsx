@@ -344,9 +344,11 @@ const PARTICLE_VS = `
 
     float depthScale = 3.2 / dz;
     float mobileScale = uResolution.x < 640.0 ? 0.88 : 1.0;
-    // Controlled mix of fine metallic dust, medium shards, and occasional hero 3D fragments
-    float heroBoost = aSeed.x > 0.86 ? 1.48 : 1.0;
-    gl_PointSize = clamp((2.6 + aSeed.x * 3.8) * heroBoost * depthScale * uDpr * mobileScale * (1.0 - assembleEase * 0.24), 2.0, 16.0);
+    // Skewed curve keeps most particles fine and delicate with sparse larger 3D shards
+    float sizeCurve = pow(aSeed.x, 1.85);
+    float accentBoost = aSeed.x > 0.93 ? 1.32 : 1.0;
+    float cssSize = (1.15 + sizeCurve * 2.55) * accentBoost;
+    gl_PointSize = clamp(cssSize * depthScale * uDpr * mobileScale * (1.0 - assembleEase * 0.22), 1.3, 10.5);
 
     float appear = smoothstep(0.02, 0.26, localRelease);
     vAlpha = appear * uVisibility;
@@ -403,8 +405,8 @@ const PARTICLE_FS = `
       d = max(max(hex1, hex2), hex3) * (0.95 + 0.12 * vTilt);
     }
 
-    if (d > 0.86) discard;
-    float alphaEdge = smoothstep(0.86, 0.72, d);
+    if (d > 0.88) discard;
+    float alphaEdge = smoothstep(0.88, 0.68, d);
 
     // 3D faceted bevel normal across fragment surface for realistic metallic light catching
     vec3 fragN = normalize(vec3(
@@ -421,17 +423,17 @@ const PARTICLE_FS = `
 
     // Saturated metallic gold material: deep bronze shadow -> warm champagne gold -> polished gold highlight
     vec3 bronzeShadow = vec3(0.30, 0.18, 0.03);
-    vec3 deepGold = vec3(0.64, 0.44, 0.10);
-    vec3 richChampagne = mix(vec3(0.82, 0.62, 0.18), vec3(0.90, 0.71, 0.24), vShade);
-    vec3 polishedHighlight = vec3(1.0, 0.88, 0.48);
+    vec3 deepGold = vec3(0.66, 0.46, 0.11);
+    vec3 richChampagne = mix(vec3(0.84, 0.64, 0.19), vec3(0.92, 0.73, 0.26), vShade);
+    vec3 polishedHighlight = vec3(1.0, 0.89, 0.50);
 
     vec3 baseGold = mix(deepGold, richChampagne, smoothstep(0.15, 0.88, ndotl));
-    vec3 col = mix(bronzeShadow, baseGold, 0.32 + 0.68 * ndotl);
-    col = mix(col, polishedHighlight, clamp(spec * 0.92, 0.0, 0.88));
+    vec3 col = mix(bronzeShadow, baseGold, 0.36 + 0.64 * ndotl);
+    col = mix(col, polishedHighlight, clamp(spec * 0.95, 0.0, 0.90));
 
     // Subtle dark bronze bevel rim for crisp 3D edge separation against white marble
-    float bevelRim = smoothstep(0.56, 0.84, d);
-    col = mix(col, bronzeShadow, bevelRim * 0.48);
+    float bevelRim = smoothstep(0.62, 0.86, d);
+    col = mix(col, bronzeShadow, bevelRim * 0.36);
 
     gl_FragColor = vec4(col, clamp(alphaEdge * vAlpha * 0.96, 0.0, 1.0));
   }
@@ -675,7 +677,7 @@ export const KintsugiPreloader: React.FC<KintsugiPreloaderProps> = memo(
       }
 
       const isMobile = window.innerWidth < 768;
-      const particleCount = isMobile ? 2200 : 4200;
+      const particleCount = isMobile ? 2800 : 5600;
       const sphereRadius = isMobile ? 0.78 : 0.88;
 
       let dpr = Math.min(isMobile ? 1.75 : 2, window.devicePixelRatio || 1);

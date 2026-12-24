@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
-import { motion, AnimatePresence, useInView } from "motion/react";
+import { motion, AnimatePresence, useInView, useScroll, useSpring, useReducedMotion } from "motion/react";
 import {
   ArrowUpRight, Menu, X, Mail,
   Instagram, Linkedin, ExternalLink,
@@ -1341,7 +1341,19 @@ function Skills() {
 
 function Experience() {
   const ref = useRef<HTMLElement>(null);
+  const timelineRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-80px" });
+  const prefersReducedMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start 72%", "end 62%"],
+  });
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 160,
+    damping: 28,
+    restDelta: 0.001,
+  });
 
   return (
     <section id="experience" ref={ref} className="relative py-28 lg:py-44 marble-experience overflow-hidden">
@@ -1362,7 +1374,24 @@ function Experience() {
             <span className="gold-heading-accent">TIMELINE</span>
           </h2>
 
-          <div className="space-y-0">
+          <div ref={timelineRef} className="relative space-y-0">
+            {/* Continuous Kintsugi timeline track + scroll-driven champagne-gold progress */}
+            <div
+              data-kintsugi-occlude
+              aria-hidden="true"
+              className="pointer-events-none absolute left-2 -translate-x-1/2 top-3.5 bottom-16 w-[2px] rounded-full bg-[#B88E3D]/20 overflow-hidden"
+            >
+              <motion.div
+                className="w-full h-full origin-top rounded-full"
+                style={{
+                  scaleY: prefersReducedMotion ? 1 : smoothProgress,
+                  background:
+                    "linear-gradient(180deg, #9A7225 0%, #CFA652 55%, #F2DFAA 90%, #FFF5D2 100%)",
+                  boxShadow: "0 0 8px rgba(184, 142, 61, 0.35)",
+                }}
+              />
+            </div>
+
             {EXPERIENCE_TIMELINE.map((item, i) => (
               <motion.div
                 key={item.company}
@@ -1371,7 +1400,7 @@ function Experience() {
                 animate={isInView ? { opacity: 1, x: 0 } : {}}
                 transition={{ delay: 0.2 + i * 0.2, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
               >
-                <div data-kintsugi-occlude className="flex flex-col items-center flex-shrink-0">
+                <div data-kintsugi-occlude className="relative z-10 w-4 flex flex-col items-center flex-shrink-0">
                   <motion.div
                     className="w-4 h-4 rounded-full mt-1.5 flex-shrink-0 ring-2 ring-[#FAF8F3]"
                     style={{
@@ -1382,19 +1411,6 @@ function Experience() {
                     animate={isInView ? { scale: 1 } : {}}
                     transition={{ delay: 0.3 + i * 0.2, duration: 0.4 }}
                   />
-                  {i < EXPERIENCE_TIMELINE.length - 1 && (
-                    <motion.div
-                      className="w-[1.5px] my-2 flex-1"
-                      style={{
-                        background: "linear-gradient(180deg, rgba(184,142,61,0.65) 0%, rgba(184,142,61,0.20) 100%)",
-                        originY: 0,
-                        minHeight: "80px",
-                      }}
-                      initial={{ scaleY: 0 }}
-                      animate={isInView ? { scaleY: 1 } : {}}
-                      transition={{ delay: 0.5 + i * 0.2, duration: 0.8 }}
-                    />
-                  )}
                 </div>
 
                 <div data-kintsugi-occlude className="pb-16">
