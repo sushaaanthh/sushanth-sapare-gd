@@ -236,33 +236,58 @@
 }
 
 .gold-metallic-btn {
-  background-image: linear-gradient(
-    135deg,
-    #9C762B 0%,
-    #C79E49 32%,
-    #E7CD89 52%,
-    #C19742 74%,
-    #946E24 100%
-  );
+  background-image:
+    linear-gradient(
+      135deg,
+      rgba(255, 249, 224, 0.22) 0%,
+      rgba(255, 249, 224, 0) 42%,
+      rgba(94, 68, 18, 0.12) 100%
+    ),
+    linear-gradient(
+      135deg,
+      #9C762B 0%,
+      #C79E49 32%,
+      #E7CD89 52%,
+      #C19742 74%,
+      #946E24 100%
+    );
+  border-color: rgba(141, 104, 33, 0.38);
   box-shadow:
-    0 8px 24px -6px rgba(138, 103, 35, 0.38),
+    0 8px 22px -6px rgba(138, 103, 35, 0.36),
     0 2px 6px rgba(45, 33, 12, 0.12),
-    inset 0 1px 0 rgba(255, 248, 224, 0.65);
+    inset 0 1px 0 rgba(255, 250, 232, 0.72),
+    inset 0 -1px 0 rgba(92, 66, 16, 0.22);
 }
 
 .gold-metallic-btn:hover {
-  background-image: linear-gradient(
-    135deg,
-    #A67F30 0%,
-    #D1A954 32%,
-    #F1DAA0 52%,
-    #CBA24D 74%,
-    #9E762A 100%
-  );
+  background-image:
+    linear-gradient(
+      135deg,
+      rgba(255, 250, 230, 0.28) 0%,
+      rgba(255, 250, 230, 0) 45%,
+      rgba(94, 68, 18, 0.08) 100%
+    ),
+    linear-gradient(
+      135deg,
+      #A67F30 0%,
+      #D1A954 32%,
+      #F1DAA0 52%,
+      #CBA24D 74%,
+      #9E762A 100%
+    );
+  border-color: rgba(141, 104, 33, 0.55);
   box-shadow:
-    0 12px 30px -6px rgba(138, 103, 35, 0.45),
+    0 12px 28px -6px rgba(138, 103, 35, 0.44),
     0 3px 10px rgba(45, 33, 12, 0.14),
-    inset 0 1px 0 rgba(255, 250, 232, 0.8);
+    inset 0 1px 0 rgba(255, 252, 236, 0.85),
+    inset 0 -1px 0 rgba(92, 66, 16, 0.2);
+}
+
+.gold-metallic-btn:active {
+  box-shadow:
+    0 4px 12px -4px rgba(138, 103, 35, 0.32),
+    0 1px 3px rgba(45, 33, 12, 0.14),
+    inset 0 1px 2px rgba(92, 66, 16, 0.28);
 }
 
 .chromatic-text {
@@ -324,13 +349,12 @@
   -webkit-text-fill-color: transparent;
   -webkit-text-stroke: 0px transparent;
   text-shadow:
-    0.6px 0.8px 0 #A27D34,
-    1.2px 1.6px 0 #8E6A26,
-    1.8px 2.4px 0 #79581C,
-    2.4px 3.2px 0 #644714,
-    3.0px 4.0px 0 #4F360D,
-    4px 7px 12px rgba(42, 31, 12, 0.2),
-    8px 16px 28px rgba(42, 31, 12, 0.11);
+    0.5px 0.6px 0 #AF883A,
+    1.0px 1.2px 0 #99732B,
+    1.5px 1.8px 0 #835F1F,
+    2.0px 2.4px 0 #6C4D16,
+    2.5px 4px 5px rgba(56, 40, 14, 0.16),
+    4px 7px 10px rgba(56, 40, 14, 0.08);
 }
 
 /* Architectural sculpted champagne-gold outline for SAPARE */
@@ -343,9 +367,9 @@
 .chromatic-text[data-variant="outline"] .gold-3d-extrude {
   color: transparent;
   -webkit-text-fill-color: transparent;
-  -webkit-text-stroke: 2.2px rgba(108, 79, 24, 0.46);
-  transform: translate3d(1.6px, 2px, 0);
-  filter: drop-shadow(3px 6px 10px rgba(42, 31, 12, 0.14));
+  -webkit-text-stroke: 2.2px rgba(108, 79, 24, 0.44);
+  transform: translate3d(1.5px, 1.8px, 0);
+  filter: drop-shadow(2px 3px 5px rgba(52, 38, 14, 0.14));
 }
 
 .gold-3d-rim {

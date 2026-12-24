@@ -442,7 +442,7 @@ function Nav() {
         </div>
 
         <button
-          className="lg:hidden text-[#1A1917] p-1"
+          className="lg:hidden text-[#1A1917] p-2 rounded-xl gold-metallic-btn border transition-all duration-200"
           onClick={() => setOpen(!open)}
           aria-label="Toggle menu"
         >
@@ -543,7 +543,7 @@ function Hero() {
         <motion.div
           data-kintsugi-occlude
           data-kintsugi-radius="6"
-          className="inline-flex items-center gap-2.5 mb-10 lg:mb-14"
+          className="inline-flex items-center gap-2.5 mb-7 sm:mb-10 lg:mb-14"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3, duration: 0.8 }}
@@ -557,13 +557,10 @@ function Hero() {
           </span>
         </motion.div>
 
-        <div className="overflow-hidden pt-5 -mt-5 pb-2 px-1 -mx-1 mb-2">
+        <div className="overflow-hidden pt-5 -mt-5 pb-4 px-3 -mx-3">
           <motion.h1
-            className="font-black leading-[0.86] tracking-tighter"
-            style={{
-              fontFamily: DISPLAY_FONT,
-              fontSize: "clamp(3.3rem, 12.35vw, 12.35rem)",
-            }}
+            className="font-black leading-[0.86] tracking-tighter text-[clamp(4.4rem,21vw,6.8rem)] md:text-[clamp(3.3rem,12.35vw,12.35rem)]"
+            style={{ fontFamily: DISPLAY_FONT }}
             initial={{ y: "105%" }}
             animate={{ y: 0 }}
             transition={{ delay: 0.05, duration: 1, ease: [0.16, 1, 0.3, 1] }}
@@ -571,13 +568,10 @@ function Hero() {
             <ChromaticText text="SUSHANTH" variant="solid" />
           </motion.h1>
         </div>
-        <div className="overflow-hidden pt-5 -mt-5 pb-2 px-1 -mx-1 mb-10 lg:mb-14">
+        <div className="overflow-hidden pt-5 -mt-5 pb-4 px-3 -mx-3 mb-4 sm:mb-8 lg:mb-12">
           <motion.h1
-            className="font-black leading-[0.86] tracking-tighter"
-            style={{
-              fontFamily: DISPLAY_FONT,
-              fontSize: "clamp(3.3rem, 12.35vw, 12.35rem)",
-            }}
+            className="font-black leading-[0.86] tracking-tighter text-[clamp(4.4rem,21vw,6.8rem)] md:text-[clamp(3.3rem,12.35vw,12.35rem)]"
+            style={{ fontFamily: DISPLAY_FONT }}
             initial={{ y: "105%" }}
             animate={{ y: 0 }}
             transition={{ delay: 0.15, duration: 1, ease: [0.16, 1, 0.3, 1] }}
@@ -589,23 +583,23 @@ function Hero() {
         <motion.div
           data-kintsugi-occlude
           data-kintsugi-radius="6"
-          className="inline-flex items-center gap-5 pt-2"
+          className="inline-flex items-center gap-3.5 sm:gap-5 pt-1 sm:pt-2"
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.65, duration: 0.9 }}
         >
           <div
-            className="w-1.5 h-8 rounded-full"
+            className="w-1 sm:w-1.5 h-6 sm:h-8 rounded-full"
             style={{
               background: "linear-gradient(180deg, #E7CD89 0%, #B88E3D 55%, #84611E 100%)",
               boxShadow: "0 2px 10px rgba(184, 142, 61, 0.35)",
             }}
           />
-          <div className="overflow-hidden h-9 flex items-center">
+          <div className="overflow-hidden h-7 sm:h-9 flex items-center">
             <AnimatePresence mode="wait">
               <motion.span
                 key={specialty}
-                className="block text-xl sm:text-2xl font-bold tracking-wide text-[#1A1917]/90 leading-none"
+                className="block text-base sm:text-xl md:text-2xl font-bold tracking-wide text-[#1A1917]/90 leading-none"
                 initial={{ y: 32, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 exit={{ y: -32, opacity: 0 }}
@@ -619,7 +613,7 @@ function Hero() {
 
         {/* Hero CTA Buttons */}
         <motion.div
-          className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-8 sm:pt-10"
+          className="flex flex-row items-stretch sm:items-center gap-2.5 sm:gap-4 pt-6 sm:pt-10"
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.8, duration: 0.9 }}
@@ -627,7 +621,7 @@ function Hero() {
           <Magnetic
             strength={10}
             halo={7}
-            className="flex w-full sm:w-auto"
+            className="flex flex-[1.2] sm:flex-none sm:w-auto min-w-0"
             innerClassName="flex w-full sm:w-auto"
           >
             <motion.a
@@ -636,19 +630,19 @@ function Hero() {
                 e.preventDefault();
                 document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
               }}
-              className="w-full sm:w-auto px-7 py-4 gold-metallic-btn text-[#1A1917] font-bold text-sm rounded-xl flex items-center justify-center gap-2.5 transition-all duration-300 border border-[#8D6821]/30 focus:outline-none focus:ring-2 focus:ring-[#B88E3D]/55 cursor-pointer"
+              className="w-full sm:w-auto px-2.5 min-[360px]:px-3.5 sm:px-7 py-3.5 sm:py-4 gold-metallic-btn text-[#1A1917] font-bold text-[11px] min-[360px]:text-xs sm:text-sm rounded-xl flex items-center justify-center gap-1.5 sm:gap-2.5 whitespace-nowrap transition-all duration-300 border focus:outline-none focus:ring-2 focus:ring-[#B88E3D]/55 cursor-pointer"
               whileHover={{ scale: 1.02, y: -2 }}
               whileTap={{ scale: 0.98 }}
             >
               <span>Let's Work Together</span>
-              <ArrowUpRight className="w-4 h-4" />
+              <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" />
             </motion.a>
           </Magnetic>
 
           <Magnetic
             strength={10}
             halo={7}
-            className="flex w-full sm:w-auto"
+            className="flex flex-1 sm:flex-none sm:w-auto min-w-0"
             innerClassName="flex w-full sm:w-auto"
           >
             <motion.a
@@ -656,12 +650,12 @@ function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="View Resume (opens in a new tab)"
-              className="group w-full sm:w-auto px-7 py-4 marble-panel border border-[#B88E3D]/35 hover:border-[#B88E3D] text-[#1A1917] font-bold text-sm rounded-xl flex items-center justify-center gap-2.5 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#B88E3D]/55 cursor-pointer"
+              className="group w-full sm:w-auto px-2.5 min-[360px]:px-3.5 sm:px-7 py-3.5 sm:py-4 marble-panel border border-[#B88E3D]/35 hover:border-[#B88E3D] text-[#1A1917] font-bold text-[11px] min-[360px]:text-xs sm:text-sm rounded-xl flex items-center justify-center gap-1.5 sm:gap-2.5 whitespace-nowrap transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#B88E3D]/55 cursor-pointer"
               whileHover={{ scale: 1.02, y: -2 }}
               whileTap={{ scale: 0.98 }}
             >
               <span>View Resume</span>
-              <ExternalLink className="w-4 h-4 text-[#5E5950] group-hover:text-[#9A7428] transition-colors" />
+              <ExternalLink className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0 text-[#5E5950] group-hover:text-[#9A7428] transition-colors" />
             </motion.a>
           </Magnetic>
         </motion.div>
@@ -849,8 +843,7 @@ const PublicityCampaignCard: React.FC<{
         </div>
 
         <motion.div
-          className="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center shadow-sm"
-          style={{ background: "rgba(250, 248, 243, 0.88)", backdropFilter: "blur(8px)", border: "1px solid rgba(184, 142, 61, 0.45)" }}
+          className="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center gold-metallic-btn border"
           animate={{ opacity: hovered ? 1 : 0, scale: hovered ? 1 : 0.6 }}
           transition={{ duration: 0.3 }}
         >
@@ -927,7 +920,7 @@ function PublicityCampaigns() {
             >
               <button
                 onClick={() => setSelected(null)}
-                className="w-11 h-11 rounded-full bg-[#FAF8F3]/15 hover:bg-[#FAF8F3]/25 border border-[#DFC078]/45 flex items-center justify-center text-white transition-colors"
+                className="w-11 h-11 rounded-full gold-metallic-btn border flex items-center justify-center text-[#1A1917] transition-all duration-200 cursor-pointer"
                 aria-label="Close modal"
               >
                 <X className="w-6 h-6" />
@@ -1035,7 +1028,7 @@ function SocialMediaCampaigns() {
                       <Magnetic strength={5} halo={4}>
                         <button
                           onClick={() => prevSlide(brandItem.id, brandItem.images.length)}
-                          className="p-1.5 rounded-lg bg-white/80 hover:bg-white border border-[#B88E3D]/25 text-[#4A4742] hover:text-[#1A1917] transition-colors shadow-xs"
+                          className="p-1.5 rounded-lg gold-metallic-btn border text-[#1A1917] transition-all duration-200 cursor-pointer"
                           aria-label="Previous slide"
                         >
                           <ChevronLeft className="w-4 h-4" />
@@ -1047,7 +1040,7 @@ function SocialMediaCampaigns() {
                       <Magnetic strength={5} halo={4}>
                         <button
                           onClick={() => nextSlide(brandItem.id, brandItem.images.length)}
-                          className="p-1.5 rounded-lg bg-white/80 hover:bg-white border border-[#B88E3D]/25 text-[#4A4742] hover:text-[#1A1917] transition-colors shadow-xs"
+                          className="p-1.5 rounded-lg gold-metallic-btn border text-[#1A1917] transition-all duration-200 cursor-pointer"
                           aria-label="Next slide"
                         >
                           <ChevronRight className="w-4 h-4" />
@@ -1127,8 +1120,7 @@ const FanArtCard: React.FC<{
         </div>
 
         <motion.div
-          className="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center shadow-sm"
-          style={{ background: "rgba(250, 248, 243, 0.88)", backdropFilter: "blur(8px)", border: "1px solid rgba(184, 142, 61, 0.45)" }}
+          className="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center gold-metallic-btn border"
           animate={{ opacity: hovered ? 1 : 0, scale: hovered ? 1 : 0.6 }}
           transition={{ duration: 0.3 }}
         >
@@ -1205,7 +1197,7 @@ function FanArts() {
             >
               <button
                 onClick={() => setSelected(null)}
-                className="w-11 h-11 rounded-full bg-[#FAF8F3]/15 hover:bg-[#FAF8F3]/25 border border-[#DFC078]/45 flex items-center justify-center text-white transition-colors"
+                className="w-11 h-11 rounded-full gold-metallic-btn border flex items-center justify-center text-[#1A1917] transition-all duration-200 cursor-pointer"
                 aria-label="Close modal"
               >
                 <X className="w-6 h-6" />
@@ -1543,21 +1535,21 @@ function Contact() {
                     href={url}
                     target={url.startsWith("http") ? "_blank" : undefined}
                     rel={url.startsWith("http") ? "noopener noreferrer" : undefined}
-                    className="group w-full p-5 bg-[#FCFBF8]/90 border border-[#B88E3D]/25 hover:border-[#B88E3D]/70 rounded-2xl flex items-center justify-between transition-all duration-300 cursor-pointer shadow-[0_6px_18px_-8px_rgba(42,33,18,0.10)] hover:shadow-[0_12px_26px_-10px_rgba(138,103,35,0.22)]"
+                    className="group w-full p-5 gold-metallic-btn border rounded-2xl flex items-center justify-between transition-all duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#B88E3D]/55"
                     whileHover={{ y: -4, scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                     transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
                   >
                     <div className="flex items-center gap-3.5">
-                      <div className="w-11 h-11 rounded-xl bg-[#F4EFE4] border border-[#B88E3D]/25 group-hover:border-[#B88E3D]/60 flex items-center justify-center text-[#5E5950] group-hover:text-[#9A7428] transition-colors duration-300 shadow-xs">
+                      <div className="w-11 h-11 rounded-xl bg-[#FAF8F3]/40 border border-[#6E4F16]/25 group-hover:bg-[#FAF8F3]/65 group-hover:border-[#6E4F16]/45 flex items-center justify-center text-[#1A1917] transition-colors duration-300 shadow-xs">
                         <Icon className="w-5 h-5" />
                       </div>
-                      <span className="text-base font-bold text-[#1A1917] group-hover:text-[#1A1917] transition-colors tracking-wide">
+                      <span className="text-base font-bold text-[#1A1917] tracking-wide">
                         {platform}
                       </span>
                     </div>
 
-                    <ArrowUpRight className="w-4 h-4 text-[#8C8478] group-hover:text-[#9A7428] transition-colors duration-300" />
+                    <ArrowUpRight className="w-4 h-4 text-[#1A1917]/70 group-hover:text-[#1A1917] transition-colors duration-300" />
                   </motion.a>
                 </Magnetic>
               ))}
