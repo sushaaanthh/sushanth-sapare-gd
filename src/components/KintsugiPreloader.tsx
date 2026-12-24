@@ -29,6 +29,7 @@ const SPHERE_FS = `
   uniform vec2 uResolution;
   uniform float uTime;
   uniform float uFadeIn;
+  uniform float uFocus;
   uniform float uRotY;
   uniform float uFloatY;
   uniform float uRadius;
@@ -173,7 +174,7 @@ const SPHERE_FS = `
     vec2 shadowP = screenP - vec2(0.025, -uRadius * 0.25 + uFloatY * 0.14);
     shadowP.y *= 1.85;
     float shadowDist = length(shadowP);
-    float floorShadow = exp(-shadowDist * shadowDist * 18.0) * 0.17 * uFadeIn * (1.0 - uDissolve);
+    float floorShadow = exp(-shadowDist * shadowDist * 18.0) * 0.16 * uFadeIn * uFocus * (1.0 - uDissolve);
 
     vec3 oc = ro - center;
     float b = dot(oc, rd);
@@ -181,7 +182,7 @@ const SPHERE_FS = `
     float h = b * b - c;
 
     if (h < 0.0) {
-      gl_FragColor = vec4(0.16, 0.13, 0.08, floorShadow);
+      gl_FragColor = vec4(0.24, 0.20, 0.14, floorShadow);
       return;
     }
 
@@ -201,7 +202,7 @@ const SPHERE_FS = `
     // Progressive fracture-first dissolution
     float dissolveThreshold = clamp(crackDist * 1.45 + plateNoise * 0.22, 0.0, 1.0);
     if (uDissolve > 0.001 && uDissolve > dissolveThreshold) {
-      gl_FragColor = vec4(0.16, 0.13, 0.08, floorShadow);
+      gl_FragColor = vec4(0.24, 0.20, 0.14, floorShadow);
       return;
     }
 
@@ -212,8 +213,10 @@ const SPHERE_FS = `
     vec3 crackGradLocal = vec3(gx, gy, gz) / eps;
     vec3 crackGradWorld = rotY(-uRotY) * rotX(-0.24) * crackGradLocal;
 
-    float goldMask = 1.0 - smoothstep(0.022, 0.058, crackDist);
-    float lipShadow = (1.0 - smoothstep(0.04, 0.10, crackDist)) * (1.0 - goldMask);
+    // Gold fractures emerge progressively as the sphere comes into focus
+    float crackFocusReveal = smoothstep(0.16, 0.92, uFocus);
+    float goldMask = (1.0 - smoothstep(0.022, 0.058, crackDist)) * crackFocusReveal;
+    float lipShadow = (1.0 - smoothstep(0.04, 0.10, crackDist)) * (1.0 - goldMask) * crackFocusReveal;
 
     vec3 marbleN = normalize(N - crackGradWorld * lipShadow * 0.26);
     vec3 goldN = normalize(N + crackGradWorld * goldMask * 0.14);
@@ -230,12 +233,13 @@ const SPHERE_FS = `
     vec3 H1m = normalize(L1 + V);
     float marbleSpec = pow(max(dot(marbleN, H1m), 0.0), 48.0) * 0.22;
 
-    // Sculpted shadow side gives strong 3D volume against light Carrara background
-    vec3 ambientTint = vec3(0.72, 0.69, 0.64);
-    vec3 marbleLit = marbleAlbedo * (ambientTint * 0.42 + vec3(1.0, 0.99, 0.97) * diff1 * 0.72 + vec3(0.84, 0.80, 0.73) * diff2 * 0.16)
+    vec3 ambientTint = vec3(0.74, 0.71, 0.66);
+    vec3 marbleLit = marbleAlbedo * (ambientTint * 0.44 + vec3(1.0, 0.99, 0.97) * diff1 * 0.70 + vec3(0.84, 0.80, 0.73) * diff2 * 0.16)
       + vec3(1.0, 0.99, 0.96) * marbleSpec
-      - vec3(0.22, 0.20, 0.17) * fresnel * 0.45;
+      - vec3(0.18, 0.16, 0.14) * fresnel * (0.36 * uFocus);
 
+    // Gradually materialize dimensional shading out of luminous Carrara white
+    marbleLit = mix(vec3(0.965, 0.952, 0.925), marbleLit, 0.32 + 0.68 * uFocus);
     marbleLit *= (1.0 - lipShadow * 0.44);
 
     // Rich metallic champagne gold inside cracks
@@ -245,26 +249,29 @@ const SPHERE_FS = `
     float specGold2 = pow(max(dot(goldN, H2g), 0.0), 34.0);
     float goldFresnel = pow(1.0 - max(dot(goldN, V), 0.0), 2.2);
 
-    vec3 goldBase = vec3(0.74, 0.54, 0.18);
-    vec3 goldDark = vec3(0.26, 0.17, 0.04);
-    vec3 goldBright = vec3(1.0, 0.94, 0.72);
+    vec3 goldBase = vec3(0.76, 0.55, 0.17);
+    vec3 goldDark = vec3(0.28, 0.18, 0.04);
+    vec3 goldBright = vec3(1.0, 0.93, 0.68);
 
     vec3 goldLit = mix(goldDark, goldBase, 0.30 + 0.70 * max(dot(goldN, L1), 0.0))
       + goldBright * (specGold1 * 1.35 + specGold2 * 0.42)
-      + vec3(0.92, 0.78, 0.42) * goldFresnel * 0.35
-      + vec3(0.90, 0.70, 0.26) * (0.06 + uGlow * 0.38);
+      + vec3(0.92, 0.76, 0.38) * goldFresnel * 0.35
+      + vec3(0.90, 0.68, 0.22) * (0.06 + uGlow * 0.38);
 
     vec3 sphereCol = mix(marbleLit, goldLit, goldMask);
 
     if (uDissolve > 0.001) {
       float edgeBand = 1.0 - smoothstep(0.0, 0.09, dissolveThreshold - uDissolve);
-      sphereCol = mix(sphereCol, vec3(0.96, 0.76, 0.32), edgeBand * 0.85);
+      sphereCol = mix(sphereCol, vec3(0.92, 0.68, 0.20), edgeBand * 0.88);
     }
 
+    // Exact Porter-Duff OVER compositing of sphere over subtle floor shadow (zero black rim)
     float sphereAlpha = edgeAA * uFadeIn;
-    vec3 outRgb = mix(vec3(0.16, 0.13, 0.08), sphereCol, sphereAlpha);
-    float outAlpha = max(floorShadow, sphereAlpha);
-    gl_FragColor = vec4(clamp(outRgb, 0.0, 1.0), outAlpha);
+    float shadowContrib = floorShadow * (1.0 - sphereAlpha);
+    float outAlpha = sphereAlpha + shadowContrib;
+    vec3 shadowCol = vec3(0.24, 0.20, 0.14);
+    vec3 outRgb = (sphereCol * sphereAlpha + shadowCol * shadowContrib) / max(outAlpha, 0.0001);
+    gl_FragColor = vec4(clamp(outRgb, 0.0, 1.0), clamp(outAlpha, 0.0, 1.0));
   }
 `;
 
@@ -288,6 +295,9 @@ const PARTICLE_VS = `
   varying float vAlpha;
   varying float vSparkle;
   varying float vShade;
+  varying float vAngle;
+  varying float vTilt;
+  varying float vShape;
 
   mat3 rotY(float a) {
     float c = cos(a);
@@ -333,45 +343,97 @@ const PARTICLE_VS = `
     gl_Position = vec4(clip, clamp((dz - 0.5) / 8.0, -0.9, 0.9), 1.0);
 
     float depthScale = 3.2 / dz;
-    float mobileScale = uResolution.x < 640.0 ? 0.85 : 1.0;
-    gl_PointSize = clamp((1.9 + aSeed.x * 2.8) * depthScale * uDpr * mobileScale * (1.0 - assembleEase * 0.26), 1.4, 11.5);
+    float mobileScale = uResolution.x < 640.0 ? 0.88 : 1.0;
+    // Controlled mix of fine metallic dust, medium shards, and occasional hero 3D fragments
+    float heroBoost = aSeed.x > 0.86 ? 1.48 : 1.0;
+    gl_PointSize = clamp((2.6 + aSeed.x * 3.8) * heroBoost * depthScale * uDpr * mobileScale * (1.0 - assembleEase * 0.24), 2.0, 16.0);
 
-    float appear = smoothstep(0.02, 0.28, localRelease);
+    float appear = smoothstep(0.02, 0.26, localRelease);
     vAlpha = appear * uVisibility;
-    vSparkle = 0.55 + 0.45 * sin(uTime * 3.0 + aSeed.w * 18.0);
-    vShade = aSeed.x;
+
+    // Individual fragment tumble & studio reflection angle
+    float rotSpeed = (aSeed.y - 0.45) * 4.2 + (aSeed.z > 0.5 ? 1.1 : -1.1);
+    vAngle = aSeed.w * 6.28318 + uTime * rotSpeed * (1.0 - assembleEase * 0.5);
+    vTilt = sin(uTime * (1.8 + aSeed.y * 2.4) + aSeed.z * 12.56);
+    vSparkle = 0.5 + 0.5 * pow(max(0.0, cos(vAngle * 1.5 + vTilt)), 2.0);
+    vShade = aSeed.z;
+    vShape = aSeed.x;
   }
 `;
 
-// Standard alpha-blended metallic gold particles tuned for high contrast on white marble
+// 3D faceted metallic gold shards & fragments tuned for rich contrast on white Carrara marble
 const PARTICLE_FS = `
   precision highp float;
 
   varying float vAlpha;
   varying float vSparkle;
   varying float vShade;
+  varying float vAngle;
+  varying float vTilt;
+  varying float vShape;
 
   void main() {
     if (vAlpha <= 0.01) discard;
 
-    vec2 c = gl_PointCoord - vec2(0.5);
-    float r = length(c) * 2.0;
-    if (r > 1.0) discard;
+    vec2 raw = (gl_PointCoord - vec2(0.5)) * 2.0;
+    float c = cos(vAngle);
+    float s = sin(vAngle);
+    vec2 p = vec2(raw.x * c - raw.y * s, raw.x * s + raw.y * c);
 
-    // Crisp metallic nugget silhouette with dark bronze edge & warm champagne specular core
-    float body = smoothstep(1.0, 0.28, r);
-    float rim = smoothstep(0.96, 0.55, r) * (1.0 - smoothstep(0.55, 0.15, r));
-    float spec = exp(-r * r * 11.0) * vSparkle;
+    // Distinct non-spherical fragment silhouettes: elongated shards, broken plates, faceted nuggets
+    float d;
+    if (vShape < 0.42) {
+      // Irregular elongated gold shard
+      vec2 sp = vec2(p.x * 1.65, p.y * 0.85);
+      float cut1 = abs(sp.x * 0.88 + sp.y * 0.48);
+      float cut2 = abs(sp.x * 0.42 - sp.y * 0.91);
+      float asym = (sp.x * 0.25 + sp.y * 0.18) * (vShade - 0.5);
+      d = max(cut1, cut2) + asym;
+    } else if (vShape < 0.78) {
+      // Angular asymmetric metallic flake
+      float p1 = abs(p.x * 0.94 + p.y * 0.34);
+      float p2 = abs(p.x * 0.30 - p.y * 0.95);
+      float p3 = abs(p.x * 0.72 - p.y * 0.69) * (0.88 + vShade * 0.28);
+      d = max(max(p1, p2), p3);
+    } else {
+      // Chunky 3D faceted gold nugget
+      float hex1 = abs(p.x);
+      float hex2 = abs(p.x * 0.5 + p.y * 0.866);
+      float hex3 = abs(p.x * 0.5 - p.y * 0.866);
+      d = max(max(hex1, hex2), hex3) * (0.95 + 0.12 * vTilt);
+    }
 
-    vec3 deepBronze = vec3(0.42, 0.28, 0.06);
-    vec3 champagneGold = mix(vec3(0.68, 0.49, 0.16), vec3(0.84, 0.66, 0.28), vShade);
-    vec3 highlight = vec3(1.0, 0.93, 0.68);
+    if (d > 0.86) discard;
+    float alphaEdge = smoothstep(0.86, 0.72, d);
 
-    vec3 col = mix(champagneGold, deepBronze, rim * 0.42);
-    col = mix(col, highlight, clamp(spec * 0.72, 0.0, 0.85));
+    // 3D faceted bevel normal across fragment surface for realistic metallic light catching
+    vec3 fragN = normalize(vec3(
+      p.x * 1.2 + vTilt * 0.45,
+      p.y * 1.2 - vTilt * 0.35,
+      0.85 - d * 0.35
+    ));
+    vec3 lightDir = normalize(vec3(-0.68, 0.62, 0.74));
+    vec3 viewDir = vec3(0.0, 0.0, 1.0);
+    vec3 halfVec = normalize(lightDir + viewDir);
 
-    float alpha = body * vAlpha * 0.92;
-    gl_FragColor = vec4(col, clamp(alpha, 0.0, 1.0));
+    float ndotl = max(dot(fragN, lightDir), 0.0);
+    float spec = pow(max(dot(fragN, halfVec), 0.0), 36.0) * (0.55 + 0.45 * vSparkle);
+
+    // Saturated metallic gold material: deep bronze shadow -> warm champagne gold -> polished gold highlight
+    vec3 bronzeShadow = vec3(0.30, 0.18, 0.03);
+    vec3 deepGold = vec3(0.64, 0.44, 0.10);
+    vec3 richChampagne = mix(vec3(0.82, 0.62, 0.18), vec3(0.90, 0.71, 0.24), vShade);
+    vec3 polishedHighlight = vec3(1.0, 0.88, 0.48);
+
+    vec3 baseGold = mix(deepGold, richChampagne, smoothstep(0.15, 0.88, ndotl));
+    vec3 col = mix(bronzeShadow, baseGold, 0.32 + 0.68 * ndotl);
+    col = mix(col, polishedHighlight, clamp(spec * 0.92, 0.0, 0.88));
+
+    // Subtle dark bronze bevel rim for crisp 3D edge separation against white marble
+    float bevelRim = smoothstep(0.56, 0.84, d);
+    col = mix(col, bronzeShadow, bevelRim * 0.48);
+
+    gl_FragColor = vec4(col, clamp(alphaEdge * vAlpha * 0.96, 0.0, 1.0));
   }
 `;
 
@@ -805,6 +867,7 @@ export const KintsugiPreloader: React.FC<KintsugiPreloaderProps> = memo(
         res: gl.getUniformLocation(sphereProg, "uResolution"),
         time: gl.getUniformLocation(sphereProg, "uTime"),
         fadeIn: gl.getUniformLocation(sphereProg, "uFadeIn"),
+        focus: gl.getUniformLocation(sphereProg, "uFocus"),
         rotY: gl.getUniformLocation(sphereProg, "uRotY"),
         floatY: gl.getUniformLocation(sphereProg, "uFloatY"),
         radius: gl.getUniformLocation(sphereProg, "uRadius"),
@@ -859,8 +922,14 @@ export const KintsugiPreloader: React.FC<KintsugiPreloaderProps> = memo(
         const elapsed = (now - startTime) / 1000;
 
         const fadeIn = smoothstep(0.0, T_EARTH_FADE_END, elapsed);
+        const focus = smoothstep(0.05, T_EARTH_FADE_END + 0.25, elapsed);
         const rotY = elapsed * 0.36;
         const floatY = Math.sin(elapsed * 1.05) * 0.045;
+
+        // Soft white-marble blur-to-focus entrance on the WebGL canvas
+        const entranceBlur = (1.0 - focus) * 16.0;
+        canvas.style.filter =
+          entranceBlur > 0.08 ? `blur(${entranceBlur.toFixed(2)}px)` : "none";
 
         const glow = smoothstep(T_ROTATE_END - 0.6, T_ROTATE_END + 0.4, elapsed);
         const dissolve = smoothstep(T_ROTATE_END, T_TRANSFORM_END, elapsed);
@@ -917,6 +986,7 @@ export const KintsugiPreloader: React.FC<KintsugiPreloaderProps> = memo(
           gl.uniform2f(sU.res, canvas.width, canvas.height);
           gl.uniform1f(sU.time, elapsed);
           gl.uniform1f(sU.fadeIn, fadeIn);
+          gl.uniform1f(sU.focus, focus);
           gl.uniform1f(sU.rotY, rotY);
           gl.uniform1f(sU.floatY, floatY);
           gl.uniform1f(sU.radius, sphereRadius);
