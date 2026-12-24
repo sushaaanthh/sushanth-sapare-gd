@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { motion } from 'motion/react';
 import { useNavigate } from 'react-router';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
@@ -7,6 +7,24 @@ const DISPLAY_FONT = "'Big Shoulders Display', sans-serif";
 
 export const NotFound: React.FC = () => {
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const prevTitle = document.title;
+    const robotsMeta = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
+    const prevRobots = robotsMeta?.getAttribute('content') ?? null;
+
+    document.title = '404 — Page Not Found | Sushanth Sapare';
+    if (robotsMeta) {
+      robotsMeta.setAttribute('content', 'noindex, nofollow');
+    }
+
+    return () => {
+      document.title = prevTitle;
+      if (robotsMeta && prevRobots) {
+        robotsMeta.setAttribute('content', prevRobots);
+      }
+    };
+  }, []);
 
   return (
     <div className="relative min-h-screen flex flex-col items-center justify-center px-6 lg:px-12 marble-hero overflow-hidden text-[#1A1917] selection:bg-[#B88E3D] selection:text-white">

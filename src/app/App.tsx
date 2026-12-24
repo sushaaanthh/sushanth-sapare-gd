@@ -34,31 +34,45 @@ const NAV_ITEMS = [
 
 const SPECIALTIES = [
   "Graphic Designer",
-  "Video Editor",
-  "Motion Graphics Designer",
   "Film Publicity Designer",
-  "Logo Designer",
-  "Brand Identity Specialist"
+  "Movie Poster Designer",
+  "UI/UX Designer",
+  "Visual Designer",
+  "Motion Graphics Designer",
+  "Brand Identity Designer",
+  "Video Editor",
 ];
 
 const HERO_COLLAGE = [
   {
     img: "/hero/hero-section-1.webp",
+    alt: "Peddi 1 Day To Go film countdown poster design",
+    width: 1120,
+    height: 1400,
     className: "left-[4%] top-[0%] -rotate-4 w-[clamp(115px,36vw,145px)] sm:w-[140px] md:left-[51%] md:top-[22%] md:-rotate-3 md:w-[clamp(115px,14vw,165px)] xl:left-[57%] xl:top-[18%] xl:-rotate-5 xl:w-[clamp(140px,15vw,230px)]",
     delay: 0,
   },
   {
     img: "/hero/hero-section-2.webp",
+    alt: "Game Changer 300K+ Interests film milestone poster design",
+    width: 1120,
+    height: 1400,
     className: "left-[48%] top-[6%] rotate-3 w-[clamp(115px,36vw,145px)] sm:w-[140px] md:left-[66%] md:top-[18%] md:rotate-2 md:w-[clamp(115px,14vw,165px)] xl:left-[73%] xl:top-[15%] xl:rotate-4 xl:w-[clamp(140px,15vw,230px)]",
     delay: 0.15,
   },
   {
     img: "/hero/hero-section-3.webp",
+    alt: "Obsession conceptual poster artwork",
+    width: 1120,
+    height: 1400,
     className: "left-[10%] top-[34%] rotate-2 w-[clamp(115px,36vw,145px)] sm:w-[140px] md:left-[55%] md:top-[46%] md:rotate-2 md:w-[clamp(115px,14vw,165px)] xl:left-[61%] xl:top-[54%] xl:rotate-3 xl:w-[clamp(140px,15vw,230px)]",
     delay: 0.3,
   },
   {
     img: "/hero/hero-section-4.webp",
+    alt: "Bargad vintage transistor radio music poster design",
+    width: 1120,
+    height: 1400,
     className: "left-[46%] top-[38%] -rotate-3 w-[clamp(115px,36vw,145px)] sm:w-[140px] md:left-[70%] md:top-[42%] md:-rotate-2 md:w-[clamp(115px,14vw,165px)] xl:left-[78%] xl:top-[49%] xl:-rotate-3 xl:w-[clamp(140px,15vw,230px)]",
     delay: 0.45,
   },
@@ -76,6 +90,8 @@ export interface CampaignItem {
   title: string;
   year: string;
   img: string;
+  width: number;
+  height: number;
   description: string;
 }
 
@@ -85,6 +101,8 @@ const PUBLICITY_CAMPAIGNS: CampaignItem[] = [
     title: "Game Changer",
     year: "2025",
     img: "/publicity/game-changer.webp",
+    width: 1061,
+    height: 1400,
     description: "Milestone & Countdown Posters",
   },
   {
@@ -92,6 +110,8 @@ const PUBLICITY_CAMPAIGNS: CampaignItem[] = [
     title: "Keedaa Cola",
     year: "2023",
     img: "/publicity/keedaa-cola.webp",
+    width: 1120,
+    height: 1400,
     description: "Announcement Posters",
   },
   {
@@ -99,6 +119,8 @@ const PUBLICITY_CAMPAIGNS: CampaignItem[] = [
     title: "Kaantha",
     year: "2025",
     img: "/publicity/kaantha-reel-thumb.webp",
+    width: 788,
+    height: 1400,
     description: "Reel Thumb & Google Ads Posters",
   },
   {
@@ -106,6 +128,8 @@ const PUBLICITY_CAMPAIGNS: CampaignItem[] = [
     title: "Kishkindhapuri",
     year: "2025",
     img: "/publicity/kishkindhapuri-2dtg.webp",
+    width: 1120,
+    height: 1400,
     description: "Countdown Posters",
   },
   {
@@ -113,6 +137,8 @@ const PUBLICITY_CAMPAIGNS: CampaignItem[] = [
     title: "Don Bosko",
     year: "2027",
     img: "/publicity/don-bosko.webp",
+    width: 1120,
+    height: 1400,
     description: "Onboarding Posters",
   },
   {
@@ -120,6 +146,8 @@ const PUBLICITY_CAMPAIGNS: CampaignItem[] = [
     title: "Rathnam",
     year: "2024",
     img: "/publicity/rathnam-reel.webp",
+    width: 788,
+    height: 1400,
     description: "Reel Thumb & Public Rxn Videos",
   },
   {
@@ -127,6 +155,8 @@ const PUBLICITY_CAMPAIGNS: CampaignItem[] = [
     title: "Makutam",
     year: "2027",
     img: "/publicity/makutam-hd.webp",
+    width: 1120,
+    height: 1400,
     description: "Announcement, Wishes & Review Posters",
   },
   {
@@ -134,6 +164,8 @@ const PUBLICITY_CAMPAIGNS: CampaignItem[] = [
     title: "Raakaasa",
     year: "2027",
     img: "/publicity/raakaasa.webp",
+    width: 1120,
+    height: 1400,
     description: "Onboarding Posters",
   },
   {
@@ -141,6 +173,8 @@ const PUBLICITY_CAMPAIGNS: CampaignItem[] = [
     title: "Gam Gam Ganesha",
     year: "2024",
     img: "/publicity/gam-gam-ganesha-spotify-backdrop.webp",
+    width: 788,
+    height: 1400,
     description: "Story Posts & Spotify Backdrops",
   },
   {
@@ -148,6 +182,8 @@ const PUBLICITY_CAMPAIGNS: CampaignItem[] = [
     title: "17 YORC",
     year: "2024",
     img: "/publicity/17-yorc.webp",
+    width: 1120,
+    height: 1400,
     description: "17 Years of Ram Charan in Indian Cinema Trend Poster Campaign",
   },
   {
@@ -155,6 +191,8 @@ const PUBLICITY_CAMPAIGNS: CampaignItem[] = [
     title: "Con Kaun",
     year: "2025",
     img: "/publicity/con-kaun.webp",
+    width: 1120,
+    height: 1400,
     description: "Concept Poster",
   },
   {
@@ -162,6 +200,8 @@ const PUBLICITY_CAMPAIGNS: CampaignItem[] = [
     title: "Maya (2025)",
     year: "2025",
     img: "/publicity/maya-poster.webp",
+    width: 1120,
+    height: 1400,
     description: "Concept Poster, PreLook & Motion Graphics",
   },
 ];
@@ -170,6 +210,8 @@ export interface SocialMediaCampaignItem {
   id: number;
   brand: string;
   type: string;
+  width: number;
+  height: number;
   images: string[];
 }
 
@@ -178,6 +220,8 @@ const SOCIAL_MEDIA_CAMPAIGNS: SocialMediaCampaignItem[] = [
     id: 1,
     brand: "Pink Elephant Pictures",
     type: "Film Production Company",
+    width: 960,
+    height: 1200,
     images: [
       "/social-campaigns/pinkele1.webp",
       "/social-campaigns/pinkele2.webp",
@@ -188,6 +232,8 @@ const SOCIAL_MEDIA_CAMPAIGNS: SocialMediaCampaignItem[] = [
     id: 2,
     brand: "Loukya Entertainments",
     type: "Film Production Company",
+    width: 960,
+    height: 1200,
     images: [
       "/social-campaigns/loukya1.webp",
       "/social-campaigns/loukya2.webp",
@@ -198,6 +244,8 @@ const SOCIAL_MEDIA_CAMPAIGNS: SocialMediaCampaignItem[] = [
     id: 3,
     brand: "Sreemaya Entertainments",
     type: "Film Production Company",
+    width: 960,
+    height: 1200,
     images: [
       "/social-campaigns/sreemaya1.webp",
       "/social-campaigns/sreemaya2.webp",
@@ -208,6 +256,8 @@ const SOCIAL_MEDIA_CAMPAIGNS: SocialMediaCampaignItem[] = [
     id: 4,
     brand: "AMC Engineering College",
     type: "Educational Institution",
+    width: 960,
+    height: 1200,
     images: [
       "/social-campaigns/amc1.webp",
       "/social-campaigns/amc2.webp",
@@ -219,6 +269,8 @@ const SOCIAL_MEDIA_CAMPAIGNS: SocialMediaCampaignItem[] = [
     id: 5,
     brand: "London Kids Pre-School",
     type: "Educational Institution",
+    width: 960,
+    height: 1200,
     images: [
       "/social-campaigns/london-kids1.webp",
       "/social-campaigns/london-kids2.webp",
@@ -232,6 +284,8 @@ const SOCIAL_MEDIA_CAMPAIGNS: SocialMediaCampaignItem[] = [
     id: 6,
     brand: "Inovact Social",
     type: "Networking App",
+    width: 1200,
+    height: 1200,
     images: [
       "/social-campaigns/inovact1.webp",
       "/social-campaigns/inovact2.webp",
@@ -241,6 +295,8 @@ const SOCIAL_MEDIA_CAMPAIGNS: SocialMediaCampaignItem[] = [
     id: 7,
     brand: "SEWNA",
     type: "Custom Clothing Startup",
+    width: 1400,
+    height: 1400,
     images: [
       "/social-campaigns/sewna1.webp",
       "/social-campaigns/sewna2.webp",
@@ -254,15 +310,17 @@ export interface FanArtItem {
   id: number;
   title: string;
   img: string;
+  width: number;
+  height: number;
 }
 
 const FAN_ARTS: FanArtItem[] = [
-  { id: 1, title: "Peddi", img: "/fan-arts/fanart1-peddi.webp" },
-  { id: 2, title: "Obsession", img: "/fan-arts/fanart2-obsession.webp" },
-  { id: 3, title: "Orange", img: "/fan-arts/fanart3-orange.webp" },
-  { id: 4, title: "Peddi 200 Days", img: "/fan-arts/fanart4-peddi200dtg.webp" },
-  { id: 5, title: "OG", img: "/fan-arts/fanart5-og.webp" },
-  { id: 6, title: "Coolie", img: "/fan-arts/fanart6-coolie.webp" },
+  { id: 1, title: "Peddi", img: "/fan-arts/fanart1-peddi.webp", width: 1120, height: 1400 },
+  { id: 2, title: "Obsession", img: "/fan-arts/fanart2-obsession.webp", width: 1120, height: 1400 },
+  { id: 3, title: "Orange", img: "/fan-arts/fanart3-orange.webp", width: 1120, height: 1400 },
+  { id: 4, title: "Peddi 200 Days", img: "/fan-arts/fanart4-peddi200dtg.webp", width: 1119, height: 1400 },
+  { id: 5, title: "OG", img: "/fan-arts/fanart5-og.webp", width: 1120, height: 1400 },
+  { id: 6, title: "Coolie", img: "/fan-arts/fanart6-coolie.webp", width: 933, height: 1400 },
 ];
 
 const SKILL_GROUPS = [
@@ -384,104 +442,115 @@ function Nav() {
   };
 
   return (
-    <motion.nav
-      data-kintsugi-occlude
-      data-kintsugi-radius="0"
-      className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
-      style={{
-        background: scrolled ? "rgba(249, 246, 239, 0.90)" : "rgba(250, 248, 243, 0.72)",
-        backdropFilter: "blur(20px) saturate(165%)",
-        WebkitBackdropFilter: "blur(20px) saturate(165%)",
-        borderBottom: scrolled ? "1px solid rgba(184, 142, 61, 0.30)" : "1px solid rgba(184, 142, 61, 0.16)",
-        boxShadow: scrolled ? "0 10px 30px -12px rgba(45, 34, 14, 0.10)" : "0 4px 18px -6px rgba(45, 34, 14, 0.05)",
-      }}
-      initial={{ y: -80, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-    >
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between h-16 lg:h-20">
-        <Magnetic strength={5} halo={10}>
-          <a
-            href="#home"
-            onClick={(e) => scrollToSection(e, "home")}
-            className="flex items-center"
-          >
-            <img
-              src="/icons/ss-icon-photo.webp"
-              alt="Sushanth Sapare Logo"
-              className="h-8 sm:h-9 w-auto object-contain rounded-full ring-1 ring-[#B88E3D]/45 shadow-sm"
-            />
-          </a>
-        </Magnetic>
+    <header>
+      <motion.nav
+        aria-label="Primary navigation"
+        data-kintsugi-occlude
+        data-kintsugi-radius="0"
+        className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
+        style={{
+          background: scrolled ? "rgba(249, 246, 239, 0.90)" : "rgba(250, 248, 243, 0.72)",
+          backdropFilter: "blur(20px) saturate(165%)",
+          WebkitBackdropFilter: "blur(20px) saturate(165%)",
+          borderBottom: scrolled ? "1px solid rgba(184, 142, 61, 0.30)" : "1px solid rgba(184, 142, 61, 0.16)",
+          boxShadow: scrolled ? "0 10px 30px -12px rgba(45, 34, 14, 0.10)" : "0 4px 18px -6px rgba(45, 34, 14, 0.05)",
+        }}
+        initial={{ y: -80, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+      >
+        <div className="max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between h-16 lg:h-20">
+          <Magnetic strength={5} halo={10}>
+            <a
+              href="#home"
+              aria-label="Sushanth Sapare — Home"
+              onClick={(e) => scrollToSection(e, "home")}
+              className="flex items-center"
+            >
+              <img
+                src="/icons/ss-icon-photo.webp"
+                alt="Sushanth Sapare monogram"
+                width={256}
+                height={256}
+                decoding="async"
+                className="h-8 sm:h-9 w-auto object-contain rounded-full ring-1 ring-[#B88E3D]/45 shadow-sm"
+              />
+            </a>
+          </Magnetic>
 
-        <div className="hidden lg:flex items-center gap-8">
-          {NAV_ITEMS.map((item) => {
-            const isActive = activeId === item.id;
-            return (
-              <Magnetic key={item.id} strength={6} halo={10}>
-                <a
-                  href={`#${item.id}`}
-                  onClick={(e) => scrollToSection(e, item.id)}
-                  className={`relative text-sm transition-colors duration-300 tracking-wide py-2 ${isActive ? "text-[#1A1917] font-bold" : "text-[#5C574F] hover:text-[#1A1917] font-medium"
-                    }`}
-                >
-                  {item.label}
-                  {isActive && (
-                    <motion.div
-                      layoutId="activeNavIndicator"
-                      className="absolute bottom-0 left-0 right-0 h-0.5 rounded-full"
-                      style={{
-                        background: "linear-gradient(90deg, #8F6C25 0%, #D9B35C 50%, #9E782E 100%)",
-                      }}
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    />
-                  )}
-                </a>
-              </Magnetic>
-            );
-          })}
+          <div className="hidden lg:flex items-center gap-8">
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeId === item.id;
+              return (
+                <Magnetic key={item.id} strength={6} halo={10}>
+                  <a
+                    href={`#${item.id}`}
+                    onClick={(e) => scrollToSection(e, item.id)}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`relative text-sm transition-colors duration-300 tracking-wide py-2 ${isActive ? "text-[#1A1917] font-bold" : "text-[#5C574F] hover:text-[#1A1917] font-medium"
+                      }`}
+                  >
+                    {item.label}
+                    {isActive && (
+                      <motion.div
+                        layoutId="activeNavIndicator"
+                        className="absolute bottom-0 left-0 right-0 h-0.5 rounded-full"
+                        style={{
+                          background: "linear-gradient(90deg, #8F6C25 0%, #D9B35C 50%, #9E782E 100%)",
+                        }}
+                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      />
+                    )}
+                  </a>
+                </Magnetic>
+              );
+            })}
+          </div>
+
+          <button
+            className="lg:hidden text-[#1A1917] p-2 rounded-xl gold-metallic-btn border transition-all duration-200"
+            onClick={() => setOpen(!open)}
+            aria-label="Toggle navigation menu"
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+          >
+            {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
 
-        <button
-          className="lg:hidden text-[#1A1917] p-2 rounded-xl gold-metallic-btn border transition-all duration-200"
-          onClick={() => setOpen(!open)}
-          aria-label="Toggle menu"
-        >
-          {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
-      </div>
-
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            className="lg:hidden border-t border-[#B88E3D]/20"
-            style={{ background: "rgba(249, 246, 239, 0.97)", backdropFilter: "blur(20px)" }}
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <div className="px-6 py-8 flex flex-col gap-6">
-              {NAV_ITEMS.map((item, i) => (
-                <motion.a
-                  key={item.id}
-                  href={`#${item.id}`}
-                  className="text-3xl font-black text-[#1A1917] flex items-center justify-between"
-                  style={{ fontFamily: DISPLAY_FONT }}
-                  onClick={(e) => scrollToSection(e, item.id)}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.05 }}
-                >
-                  <span className={activeId === item.id ? "text-[#9A7428]" : "text-[#1A1917]"}>{item.label}</span>
-                  {activeId === item.id && <span className="w-2.5 h-2.5 rounded-full bg-[#B88E3D]" />}
-                </motion.a>
-              ))}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.nav>
+        <AnimatePresence>
+          {open && (
+            <motion.div
+              id="mobile-navigation"
+              className="lg:hidden border-t border-[#B88E3D]/20"
+              style={{ background: "rgba(249, 246, 239, 0.97)", backdropFilter: "blur(20px)" }}
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <div className="px-6 py-8 flex flex-col gap-6">
+                {NAV_ITEMS.map((item, i) => (
+                  <motion.a
+                    key={item.id}
+                    href={`#${item.id}`}
+                    className="text-3xl font-black text-[#1A1917] flex items-center justify-between"
+                    style={{ fontFamily: DISPLAY_FONT }}
+                    onClick={(e) => scrollToSection(e, item.id)}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: i * 0.05 }}
+                  >
+                    <span className={activeId === item.id ? "text-[#9A7428]" : "text-[#1A1917]"}>{item.label}</span>
+                    {activeId === item.id && <span className="w-2.5 h-2.5 rounded-full bg-[#B88E3D]" />}
+                  </motion.a>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </motion.nav>
+    </header>
   );
 }
 
@@ -558,28 +627,31 @@ function Hero({ hideHeading = false }: { hideHeading?: boolean }) {
           </span>
         </motion.div>
 
-        <div className="overflow-hidden pt-5 -mt-5 pb-4 px-3 -mx-3">
-          <motion.h1
-            className={`font-black leading-[0.86] tracking-tighter text-[clamp(4.4rem,21vw,6.8rem)] md:text-[clamp(3.3rem,12.35vw,12.35rem)] ${hideHeading ? "opacity-0" : "opacity-100"}`}
-            style={{ fontFamily: DISPLAY_FONT }}
-            initial={{ y: 0 }}
-            animate={{ y: 0 }}
-            transition={{ delay: 0.05, duration: 1, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <ChromaticText text="SUSHANTH" variant="solid" heroLine="1" />
-          </motion.h1>
-        </div>
-        <div className="overflow-hidden pt-5 -mt-5 pb-4 px-3 -mx-3 mb-4 sm:mb-8 lg:mb-12">
-          <motion.h1
-            className={`font-black leading-[0.86] tracking-tighter text-[clamp(4.4rem,21vw,6.8rem)] md:text-[clamp(3.3rem,12.35vw,12.35rem)] ${hideHeading ? "opacity-0" : "opacity-100"}`}
-            style={{ fontFamily: DISPLAY_FONT }}
-            initial={{ y: 0 }}
-            animate={{ y: 0 }}
-            transition={{ delay: 0.15, duration: 1, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <ChromaticText text="SAPARE" variant="outline" heroLine="2" />
-          </motion.h1>
-        </div>
+        <h1 className="m-0">
+          <span className="block overflow-hidden pt-5 -mt-5 pb-4 px-3 -mx-3">
+            <motion.span
+              className={`block font-black leading-[0.86] tracking-tighter text-[clamp(4.4rem,21vw,6.8rem)] md:text-[clamp(3.3rem,12.35vw,12.35rem)] ${hideHeading ? "opacity-0" : "opacity-100"}`}
+              style={{ fontFamily: DISPLAY_FONT }}
+              initial={{ y: 0 }}
+              animate={{ y: 0 }}
+              transition={{ delay: 0.05, duration: 1, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <ChromaticText text="SUSHANTH" variant="solid" heroLine="1" />
+            </motion.span>
+          </span>
+          {" "}
+          <span className="block overflow-hidden pt-5 -mt-5 pb-4 px-3 -mx-3 mb-4 sm:mb-8 lg:mb-12">
+            <motion.span
+              className={`block font-black leading-[0.86] tracking-tighter text-[clamp(4.4rem,21vw,6.8rem)] md:text-[clamp(3.3rem,12.35vw,12.35rem)] ${hideHeading ? "opacity-0" : "opacity-100"}`}
+              style={{ fontFamily: DISPLAY_FONT }}
+              initial={{ y: 0 }}
+              animate={{ y: 0 }}
+              transition={{ delay: 0.15, duration: 1, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <ChromaticText text="SAPARE" variant="outline" heroLine="2" />
+            </motion.span>
+          </span>
+        </h1>
 
         <motion.div
           data-kintsugi-occlude
@@ -683,7 +755,11 @@ function Hero({ hideHeading = false }: { hideHeading?: boolean }) {
           >
             <img
               src={card.img}
-              alt={`Portfolio project sample ${i + 1}`}
+              alt={card.alt}
+              width={card.width}
+              height={card.height}
+              decoding="async"
+              fetchPriority={i === 0 ? "high" : "auto"}
               className="w-full object-cover aspect-[3/4]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
@@ -721,8 +797,11 @@ function About() {
             <div className="relative aspect-[3/4] max-w-[460px] rounded-2xl overflow-hidden bg-[#EFEBE2] border border-[#B88E3D]/30 shadow-[0_24px_48px_-16px_rgba(42,33,18,0.18)]">
               <img
                 src="/about/about-section-photo.webp"
-                alt="Sushanth Sapare"
+                alt="Portrait of Sushanth Sapare, Graphic Designer and Film Publicity Designer"
+                width={831}
+                height={1248}
                 loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover opacity-100"
               />
               <div className="absolute top-5 left-5 w-10 h-10 border-t-[2.5px] border-l-[2.5px] border-[#DFC078]" />
@@ -764,10 +843,10 @@ function About() {
             </h2>
 
             <p data-kintsugi-occlude className="text-[#4A4742] text-lg leading-relaxed mb-5">
-              Creative Graphic Designer with 3+ years of experience specializing in film publicity, entertainment marketing, branding, and social media campaigns.
+              Creative Graphic Designer, Film Publicity Designer, and UI/UX Designer with 3+ years of experience specializing in film marketing design, branding, and social media campaign design.
             </p>
             <p data-kintsugi-occlude className="text-[#5E5950] text-lg leading-relaxed mb-9">
-              Worked with production houses, entertainment brands, startups, and educational institutions; creating movie posters, film campaigns, brand identities, and motion graphics that tell stories before a word is read.
+              Worked with production houses, entertainment brands, startups, and educational institutions as a Visual Designer—creating movie posters, film publicity campaigns, brand identities, and motion graphics that tell stories before a word is read.
             </p>
 
             <div className="grid grid-cols-2 gap-x-8 gap-y-8">
@@ -806,6 +885,9 @@ const PublicityCampaignCard: React.FC<{
   return (
     <motion.div
       ref={ref}
+      role="button"
+      tabIndex={0}
+      aria-label={`View ${campaign.title} (${campaign.year}) — ${campaign.description}`}
       className="relative rounded-2xl overflow-hidden cursor-pointer marble-card-elevated border border-[#B88E3D]/25 hover:border-[#B88E3D]/65 group transition-colors duration-300"
       initial={{ opacity: 0, y: 28 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -813,13 +895,22 @@ const PublicityCampaignCard: React.FC<{
       onHoverStart={() => setHovered(true)}
       onHoverEnd={() => setHovered(false)}
       onClick={() => onSelect(campaign)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onSelect(campaign);
+        }
+      }}
       whileHover={{ y: -6 }}
     >
       <div className="relative w-full overflow-hidden" style={{ aspectRatio: "4/5" }}>
         <motion.img
           src={campaign.img}
-          alt={campaign.title}
+          alt={`${campaign.title} (${campaign.year}) — ${campaign.description}`}
+          width={campaign.width}
+          height={campaign.height}
           loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover"
           animate={{ scale: hovered ? 1.07 : 1 }}
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
@@ -883,7 +974,7 @@ function PublicityCampaigns() {
             </h2>
           </div>
           <p data-kintsugi-occlude className="text-[#4A4742] text-lg leading-relaxed max-w-md lg:self-end">
-            A dedicated showcase of theatrical campaign posters and visual publicity designed for blockbuster feature films.
+            A dedicated film marketing design archive of theatrical movie posters and visual publicity campaigns crafted for feature films.
           </p>
         </div>
 
@@ -936,7 +1027,10 @@ function PublicityCampaigns() {
               <div className="overflow-hidden rounded-2xl shadow-2xl max-h-[80vh] border border-[#DFC078]/35 pointer-events-auto">
                 <img
                   src={selected.img}
-                  alt={selected.title}
+                  alt={`${selected.title} (${selected.year}) — ${selected.description}`}
+                  width={selected.width}
+                  height={selected.height}
+                  decoding="async"
                   className="w-auto h-auto max-h-[80vh] object-contain block mx-auto"
                 />
               </div>
@@ -1053,8 +1147,11 @@ function SocialMediaCampaigns() {
                       <motion.img
                         key={currentSlide}
                         src={activeImage}
-                        alt={`${brandItem.brand} slide ${currentSlide + 1}`}
+                        alt={`${brandItem.brand} (${brandItem.type}) social media campaign creative ${currentSlide + 1} of ${brandItem.images.length}`}
+                        width={brandItem.width}
+                        height={brandItem.height}
                         loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover transition-transform duration-700 group-hover/carousel:scale-1.05"
                         initial={{ opacity: 0, scale: 1.05 }}
                         animate={{ opacity: 1, scale: 1 }}
@@ -1089,6 +1186,9 @@ const FanArtCard: React.FC<{
   return (
     <motion.div
       ref={ref}
+      role="button"
+      tabIndex={0}
+      aria-label={`View ${art.title} concept poster fan art`}
       className="relative rounded-2xl overflow-hidden cursor-pointer marble-card-elevated border border-[#B88E3D]/25 hover:border-[#B88E3D]/65 group transition-colors duration-300"
       initial={{ opacity: 0, y: 28 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -1096,13 +1196,22 @@ const FanArtCard: React.FC<{
       onHoverStart={() => setHovered(true)}
       onHoverEnd={() => setHovered(false)}
       onClick={() => onSelect(art)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onSelect(art);
+        }
+      }}
       whileHover={{ y: -6 }}
     >
       <div className="relative w-full overflow-hidden" style={{ aspectRatio: "4/5" }}>
         <motion.img
           src={art.img}
-          alt={art.title}
+          alt={`${art.title} concept poster fan art`}
+          width={art.width}
+          height={art.height}
           loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover"
           animate={{ scale: hovered ? 1.07 : 1 }}
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
@@ -1213,7 +1322,10 @@ function FanArts() {
               <div className="overflow-hidden rounded-2xl shadow-2xl max-h-[80vh] border border-[#DFC078]/35 pointer-events-auto">
                 <img
                   src={selected.img}
-                  alt={selected.title}
+                  alt={`${selected.title} concept poster fan art`}
+                  width={selected.width}
+                  height={selected.height}
+                  decoding="async"
                   className="w-auto h-auto max-h-[80vh] object-contain block mx-auto"
                 />
               </div>
@@ -1492,7 +1604,7 @@ function Contact() {
               <span className="gold-heading-accent">MEMORABLE.</span>
             </h2>
             <p data-kintsugi-occlude className="text-[#4A4742] text-lg leading-relaxed">
-              Open to theatrical film campaigns, brand identity overhauls, motion graphics work, and creative collaborations. Let's make every frame extraordinary.
+              Open to theatrical film publicity campaigns, movie poster design, brand identity systems, UI/UX design, motion graphics, and creative collaborations. Let's make every frame extraordinary.
             </p>
           </motion.div>
 
@@ -1550,6 +1662,11 @@ function Contact() {
                     href={url}
                     target={url.startsWith("http") ? "_blank" : undefined}
                     rel={url.startsWith("http") ? "noopener noreferrer" : undefined}
+                    aria-label={
+                      url.startsWith("http")
+                        ? `Connect with Sushanth Sapare on ${platform} (opens in a new tab)`
+                        : `Email Sushanth Sapare at sushanthsapare@gmail.com`
+                    }
                     className="group w-full h-full p-3.5 min-[390px]:p-4 sm:p-5 gold-metallic-btn border rounded-2xl grid grid-cols-[1fr_auto] sm:flex sm:items-center sm:justify-between gap-y-3 sm:gap-3 transition-all duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#B88E3D]/55"
                     whileHover={{ y: -4, scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
@@ -1591,6 +1708,7 @@ function Footer() {
         <Magnetic strength={5} halo={10}>
           <a
             href="#home"
+            aria-label="Back to top — Sushanth Sapare"
             data-kintsugi-occlude
             data-kintsugi-radius="999"
             onClick={(e) => { e.preventDefault(); scrollToTop(); }}
@@ -1598,7 +1716,11 @@ function Footer() {
           >
             <img
               src="/icons/ss-icon-photo.webp"
-              alt="Sushanth Sapare Logo"
+              alt="Sushanth Sapare monogram"
+              width={256}
+              height={256}
+              loading="lazy"
+              decoding="async"
               className="h-8 sm:h-9 w-auto object-contain rounded-full ring-1 ring-[#B88E3D]/45 shadow-sm"
             />
           </a>
@@ -1638,18 +1760,20 @@ export default function App() {
       <ScrollProgress />
       <GrainOverlay />
       <Nav />
-      <Hero hideHeading={!introDone} />
-      <KintsugiSeam variant="divider" className="-my-4 z-[1]" />
-      <About />
-      <KintsugiSeam variant="divider" className="-my-4 z-[1]" />
-      <PublicityCampaigns />
-      <SocialMediaCampaigns />
-      <FanArts />
-      <KintsugiSeam variant="divider" className="-my-4 z-[1]" />
-      <Skills />
-      <Experience />
-      <KintsugiSeam variant="divider" className="-my-4 z-[1]" />
-      <Contact />
+      <main id="main-content">
+        <Hero hideHeading={!introDone} />
+        <KintsugiSeam variant="divider" className="-my-4 z-[1]" />
+        <About />
+        <KintsugiSeam variant="divider" className="-my-4 z-[1]" />
+        <PublicityCampaigns />
+        <SocialMediaCampaigns />
+        <FanArts />
+        <KintsugiSeam variant="divider" className="-my-4 z-[1]" />
+        <Skills />
+        <Experience />
+        <KintsugiSeam variant="divider" className="-my-4 z-[1]" />
+        <Contact />
+      </main>
       <Footer />
     </div>
   );

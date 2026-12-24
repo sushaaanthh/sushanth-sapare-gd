@@ -551,7 +551,12 @@ export const KintsugiPreloader: React.FC<KintsugiPreloaderProps> = memo(
     useEffect(() => {
       const prevOverflow = document.body.style.overflow;
       document.body.style.overflow = "hidden";
+      // Hard safety timeout so a stalled WebGL context or throttled rAF never blocks page access
+      const safetyTimer = window.setTimeout(() => {
+        onCompleteRef.current();
+      }, 11500);
       return () => {
+        window.clearTimeout(safetyTimer);
         document.body.style.overflow = prevOverflow;
       };
     }, []);
@@ -1104,7 +1109,7 @@ export const KintsugiPreloader: React.FC<KintsugiPreloaderProps> = memo(
     return (
       <div
         ref={overlayRef}
-        aria-label="Opening Kintsugi sequence"
+        aria-hidden="true"
         className="fixed inset-0 z-[10002] flex items-center justify-center overflow-hidden select-none"
       >
         {/* White Carrara Marble & Kintsugi Gallery Environment matching the portfolio */}

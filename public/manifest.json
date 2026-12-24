@@ -1,17 +1,23 @@
 {
-  "name": "Sushanth Sapare | Graphic Designer",
+  "name": "Sushanth Sapare | Graphic Designer, Film Publicity & UI/UX Designer",
   "short_name": "Sushanth Sapare",
-  "description": "Graphic Designer & Video Editor specializing in film publicity, branding, and visual storytelling.",
+  "description": "Explore Sushanth Sapare's portfolio featuring film publicity design, graphic design, visual storytelling, branding and UI/UX experiences.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#090909",
-  "theme_color": "#090909",
+  "background_color": "#F7F4EE",
+  "theme_color": "#F7F4EE",
   "icons": [
     {
       "src": "/favicon.svg",
-      "sizes": "16x16 32x32 48x48 180x180 512x512",
+      "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/ss-icon-photo.webp",
+      "sizes": "256x256",
+      "type": "image/webp",
+      "purpose": "any"
     }
   ]
 }

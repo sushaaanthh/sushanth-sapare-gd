@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sushanth-sapare-gd.vercel.app/sitemap.xml
